@@ -7,8 +7,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Tipografías del manual: Roboto para lectura, Montserrat para títulos. */
+    --font-sans: 'Roboto', Arial, sans-serif;
+    --font-titulos: 'Montserrat', Arial, sans-serif;
 
     /* Solo se permiten colores por función, definidos abajo. */
     --color-*: initial;
@@ -28,4 +29,88 @@
     --color-error: var(--cdi-error);
     --color-informacion: var(--cdi-informacion);
     --color-neutral: var(--cdi-neutral);
+}
+
+/* Jerarquía de títulos según docs/lineamientos.md §3. */
+@layer base {
+    body {
+        @apply text-base/6;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-titulos;
+    }
+
+    h1 {
+        @apply text-[32px]/10 font-bold;
+    }
+
+    h2 {
+        @apply text-[28px]/9 font-semibold;
+    }
+
+    h3 {
+        @apply text-2xl/8 font-semibold;
+    }
+
+    h4 {
+        @apply text-xl/7 font-semibold;
+    }
+
+    h5 {
+        @apply text-lg/[26px] font-medium;
+    }
+
+    h6 {
+        @apply text-base/6 font-medium;
+    }
+}
+
+/*
+ * Tabla base. En celular (<640 px) cada fila se muestra como tarjeta;
+ * cada <td> necesita data-etiqueta con el nombre de su columna.
+ */
+@layer components {
+    .tabla {
+        @apply w-full border-collapse text-sm/5;
+
+        & th {
+            @apply bg-fondo px-4 py-3 text-left font-semibold;
+        }
+
+        & td {
+            @apply border-t border-borde px-4 py-3;
+        }
+
+        & tbody tr:hover {
+            @apply bg-fondo;
+        }
+
+        @variant max-sm {
+            & thead {
+                @apply sr-only;
+            }
+
+            & tr {
+                @apply block border-t border-borde py-2 first:border-t-0;
+            }
+
+            & td {
+                @apply flex justify-between gap-4 border-t-0 py-1.5 text-right;
+            }
+
+            & td:not([data-etiqueta]) {
+                @apply justify-end;
+            }
+
+            & td[data-etiqueta]::before {
+                @apply text-left font-medium text-neutral content-[attr(data-etiqueta)];
+            }
+        }
+    }
 }

@@ -9,8 +9,14 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
+                // Tipografías principales del manual (docs/lineamientos.md §3).
+                bunny('Montserrat', {
+                    weights: [500, 600, 700],
+                    preload: [{ weight: 700 }],
+                }),
+                bunny('Roboto', {
+                    weights: [400, 500, 600, 700],
+                    preload: [{ weight: 400 }],
                 }),
             ],
         }),

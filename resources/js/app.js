@@ -44,3 +44,41 @@ document.addEventListener('click', (evento) => {
     localStorage.theme = esOscuro ? 'dark' : 'light';
     aplicarTema(esOscuro);
 });
+
+/**
+ * Menú lateral como panel en celular.
+ * [data-abrir-menu] lo abre; [data-cerrar-menu], el fondo o Esc lo cierran.
+ */
+const menu = document.querySelector('[data-menu]');
+const fondoMenu = document.querySelector('[data-fondo-menu]');
+const botonAbrirMenu = document.querySelector('[data-abrir-menu]');
+
+function cambiarMenu(abierto) {
+    if (!menu) {
+        return;
+    }
+
+    menu.toggleAttribute('data-abierto', abierto);
+    fondoMenu.hidden = !abierto;
+    botonAbrirMenu.setAttribute('aria-expanded', String(abierto));
+
+    if (abierto) {
+        menu.querySelector('[data-cerrar-menu]').focus();
+    } else {
+        botonAbrirMenu.focus();
+    }
+}
+
+document.addEventListener('click', (evento) => {
+    if (evento.target.closest('[data-abrir-menu]')) {
+        cambiarMenu(true);
+    } else if (evento.target.closest('[data-cerrar-menu]')) {
+        cambiarMenu(false);
+    }
+});
+
+document.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape' && menu?.hasAttribute('data-abierto')) {
+        cambiarMenu(false);
+    }
+});
