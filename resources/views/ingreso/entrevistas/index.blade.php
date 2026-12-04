@@ -3,7 +3,7 @@
     <section aria-labelledby="titulo-entrevistas" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1">
             <h2 id="titulo-entrevistas">Candidatos seleccionados</h2>
-            <p class="text-sm/5 text-neutral">Solo los candidatos seleccionados en la recepción de solicitudes pasan a entrevista.</p>
+            <p class="text-sm/5 text-texto/70">Solo los candidatos seleccionados en la recepción de solicitudes pasan a entrevista.</p>
         </div>
 
         <div class="overflow-hidden rounded-lg border border-borde bg-superficie">
@@ -38,7 +38,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="py-8 text-center text-neutral max-sm:justify-center">No hay candidatos seleccionados.</td>
+                            <td colspan="5" class="py-8 text-center text-texto/70 max-sm:justify-center">No hay candidatos seleccionados.</td>
                         </tr>
                     @endforelse
                 </tbody>

@@ -3,7 +3,7 @@
     <section aria-labelledby="titulo-calendario" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1">
             <h2 id="titulo-calendario">Calendario de sesiones</h2>
-            <p class="text-sm/5 text-neutral">Sesiones programadas por grupo según la malla curricular. Datos de ejemplo.</p>
+            <p class="text-sm/5 text-texto/70">Sesiones programadas por grupo según la malla curricular. Datos de ejemplo.</p>
         </div>
 
         <div class="overflow-hidden rounded-lg border border-borde bg-superficie">

@@ -3,7 +3,7 @@
     <section aria-labelledby="titulo-ppi" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1">
             <h2 id="titulo-ppi">PPI de candidatos entrevistados</h2>
-            <p class="text-sm/5 text-neutral">El PPI se envía al facilitador después de registrar la entrevista.</p>
+            <p class="text-sm/5 text-texto/70">El PPI se envía al facilitador después de registrar la entrevista.</p>
         </div>
 
         <div class="overflow-hidden rounded-lg border border-borde bg-superficie">
@@ -32,7 +32,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="py-8 text-center text-neutral max-sm:justify-center">No hay candidatos entrevistados.</td>
+                            <td colspan="5" class="py-8 text-center text-texto/70 max-sm:justify-center">No hay candidatos entrevistados.</td>
                         </tr>
                     @endforelse
                 </tbody>

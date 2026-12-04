@@ -29,10 +29,21 @@
     --color-error: var(--cdi-error);
     --color-informacion: var(--cdi-informacion);
     --color-neutral: var(--cdi-neutral);
+    --color-sobre-secundario: var(--cdi-sobre-secundario);
+    --color-acento-texto: var(--cdi-acento-texto);
 }
 
 /* Jerarquía de títulos según docs/lineamientos.md §3. */
 @layer base {
+    /* Superficies del navegador con la paleta: controles nativos y texto seleccionado. */
+    html {
+        accent-color: var(--color-primario);
+    }
+
+    ::selection {
+        @apply bg-acento/30;
+    }
+
     body {
         @apply text-base/6;
     }
@@ -82,7 +93,7 @@
         @apply grid gap-4 sm:grid-cols-2;
 
         & dt {
-            @apply text-sm/5 text-neutral;
+            @apply text-sm/5 text-texto/70;
         }
 
         & dd {
@@ -100,7 +111,7 @@
         @apply w-full border-collapse text-sm/5;
 
         & th {
-            @apply bg-fondo px-4 py-3 text-left font-semibold;
+            @apply bg-secundario/10 px-4 py-3 text-left font-semibold text-texto;
         }
 
         & td {
@@ -129,7 +140,7 @@
             }
 
             & td[data-etiqueta]::before {
-                @apply text-left font-medium text-neutral content-[attr(data-etiqueta)];
+                @apply text-left font-medium text-texto/70 content-[attr(data-etiqueta)];
             }
         }
     }

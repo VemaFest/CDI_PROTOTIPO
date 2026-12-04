@@ -28,8 +28,15 @@
         </div>
     </section>
 
+    @php
+        // Primero lo que requiere acción: expediente incompleto, luego por seleccionar, al final los seleccionados.
+        $expedientes = collect($datos['expedientes'])
+            ->sortBy(fn ($s) => [! $s['expediente_completo'] ? 0 : ($s['seleccionado'] ? 2 : 1), $s['id']])
+            ->values();
+    @endphp
+
     <section aria-labelledby="titulo-solicitudes" class="flex flex-col gap-4">
-        <h2 id="titulo-solicitudes">Solicitudes de ingreso</h2>
+        <h2 id="titulo-solicitudes" class="text-xl/7">Solicitudes de ingreso</h2>
 
         <div class="overflow-hidden rounded-lg border border-borde bg-superficie">
             <table class="tabla">
@@ -39,55 +46,49 @@
                         <th scope="col">Fecha</th>
                         <th scope="col" class="text-right">Traslado</th>
                         <th scope="col">Necesidad espiritual</th>
-                        <th scope="col">Expediente</th>
-                        <th scope="col">Selección</th>
+                        <th scope="col">Etapa</th>
                         <th scope="col"><span class="sr-only">Acciones</span></th>
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($datos['expedientes'] as $solicitud)
+                    @forelse ($expedientes as $solicitud)
                         <tr>
-                            <td data-etiqueta="Solicitante" class="font-medium">{{ $solicitud['solicitante'] }}</td>
+                            <td class="font-medium max-sm:justify-start max-sm:text-left max-sm:text-base/6">{{ $solicitud['solicitante'] }}</td>
                             <td data-etiqueta="Fecha" class="tabular-nums">{{ $solicitud['fecha_solicitud'] }}</td>
                             <td data-etiqueta="Traslado" class="text-right tabular-nums">{{ $solicitud['traslado_minutos'] }} min</td>
                             <td data-etiqueta="Necesidad espiritual">{{ $solicitud['necesidad_espiritual'] }}</td>
-                            <td data-etiqueta="Expediente">
-                                @if ($solicitud['expediente_completo'])
-                                    <x-estado tipo="exito">Completo</x-estado>
-                                @else
-                                    <x-estado tipo="advertencia">Incompleto</x-estado>
-                                @endif
-                            </td>
-                            <td data-etiqueta="Selección">
-                                @if ($solicitud['seleccionado'])
+                            <td data-etiqueta="Etapa">
+                                @if (! $solicitud['expediente_completo'])
+                                    <x-estado tipo="advertencia">Expediente incompleto</x-estado>
+                                @elseif ($solicitud['seleccionado'])
                                     <x-estado tipo="exito">Seleccionado</x-estado>
                                 @else
                                     <x-estado tipo="neutral">En revisión</x-estado>
                                 @endif
                             </td>
-                            <td class="text-right">
+                            <td class="text-right max-sm:not-has-[form]:hidden max-sm:*:w-full">
                                 @unless ($solicitud['expediente_completo'])
                                     <form method="POST" action="{{ route('solicitudes.expediente', $solicitud['id']) }}">
                                         @csrf
                                         @method('PATCH')
-                                        <button type="submit" class="accion">
+                                        <x-boton type="submit" variante="secundario" class="max-sm:w-full">
                                             Completar expediente<span class="sr-only"> de {{ $solicitud['solicitante'] }}</span>
-                                        </button>
+                                        </x-boton>
                                     </form>
                                 @elseif (! $solicitud['seleccionado'])
                                     <form method="POST" action="{{ route('solicitudes.seleccion', $solicitud['id']) }}">
                                         @csrf
                                         @method('PATCH')
-                                        <button type="submit" class="accion">
+                                        <x-boton type="submit" variante="secundario" class="max-sm:w-full">
                                             Confirmar selección<span class="sr-only"> de {{ $solicitud['solicitante'] }}</span>
-                                        </button>
+                                        </x-boton>
                                     </form>
                                 @endunless
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="py-8 text-center text-neutral max-sm:justify-center">No hay solicitudes.</td>
+                            <td colspan="6" class="py-8 text-center text-texto/70 max-sm:justify-center">No hay solicitudes.</td>
                         </tr>
                     @endforelse
                 </tbody>

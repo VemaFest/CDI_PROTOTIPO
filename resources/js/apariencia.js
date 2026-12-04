@@ -28,6 +28,19 @@ const REGLAS = [
     ...FUNCIONALES.flatMap((f) => [[f, 'superficie', 4.5], [f, 'fondo', 4.5]]),
 ];
 
+/** Mezcla `color` con opacidad `alfa` sobre `base` (lo que hacen las clases /70 y /10 de Tailwind). */
+const mezclar = (color, base, alfa) => `#${[1, 3, 5].map((i) => Math.round(
+    alfa * parseInt(color.slice(i, i + 2), 16) + (1 - alfa) * parseInt(base.slice(i, i + 2), 16),
+).toString(16).padStart(2, '0')).join('')}`;
+
+/** Combinaciones con tinte de la regla 60-30-10: [descripción, valores → [color, fondo], mínimo]. */
+const REGLAS_MEZCLADAS = [
+    ['Texto atenuado (70 %) sobre Superficie', (v) => [mezclar(v.texto, v.superficie, 0.7), v.superficie], 4.5],
+    ['Texto atenuado (70 %) sobre Fondo general', (v) => [mezclar(v.texto, v.fondo, 0.7), v.fondo], 4.5],
+    ['Texto sobre encabezado de tabla (tinte de Secundario)', (v) => [v.texto, mezclar(v.secundario, v.superficie, 0.1)], 4.5],
+    ['Borde de controles (Texto al 60 %) sobre Superficie', (v) => [mezclar(v.texto, v.superficie, 0.6), v.superficie], 3],
+];
+
 const q = (selector, desde = document) => desde.querySelector(selector);
 const todos = (selector, desde = document) => [...desde.querySelectorAll(selector)];
 
@@ -62,13 +75,12 @@ function contraste(a, b) {
 
 /** @returns {string[]} una frase por cada combinación que no cumple. */
 function incumplimientos(valores) {
-    return Object.entries(MODOS).flatMap(([modo, nombreModo]) => REGLAS.flatMap(([a, b, minimo]) => {
-        const razon = contraste(valores[modo][a], valores[modo][b]);
-
-        return razon < minimo
-            ? [`${nombreModo}: ${COLORES[a]} sobre ${COLORES[b]} tiene ${razon.toFixed(2)}:1 (mínimo ${minimo}:1).`]
-            : [];
-    }));
+    return Object.entries(MODOS).flatMap(([modo, nombreModo]) => [
+        ...REGLAS.map(([a, b, minimo]) => [`${COLORES[a]} sobre ${COLORES[b]}`, contraste(valores[modo][a], valores[modo][b]), minimo]),
+        ...REGLAS_MEZCLADAS.map(([nombre, colores, minimo]) => [nombre, contraste(...colores(valores[modo])), minimo]),
+    ].flatMap(([nombre, razon, minimo]) => (razon < minimo
+        ? [`${nombreModo}: ${nombre} tiene ${razon.toFixed(2)}:1 (mínimo ${minimo}:1).`]
+        : [])));
 }
 
 function leerFigura(figura) {
@@ -138,9 +150,9 @@ q('[data-colores]').innerHTML = Object.entries(MODOS).map(([modo, nombreModo]) =
         <legend class="mb-3 font-titulos text-base/6 font-semibold">Colores en modo ${nombreModo.toLowerCase()}</legend>
         ${Object.entries(COLORES).map(([k, etiqueta]) => `
             <div class="flex items-center gap-3">
-                <input type="color" id="color-${modo}-${k}" data-modo="${modo}" data-color="${k}" class="h-11 w-14 shrink-0 cursor-pointer rounded-md border border-neutral bg-superficie p-1 lg:h-10">
+                <input type="color" id="color-${modo}-${k}" data-modo="${modo}" data-color="${k}" class="h-11 w-14 shrink-0 cursor-pointer rounded-md border border-texto/60 bg-superficie p-1 lg:h-10">
                 <label for="color-${modo}-${k}" class="min-w-0 flex-1 text-sm/5 font-medium">${etiqueta}</label>
-                <output for="color-${modo}-${k}" data-salida="${modo}-${k}" class="text-xs/[18px] tabular-nums text-neutral"></output>
+                <output for="color-${modo}-${k}" data-salida="${modo}-${k}" class="text-xs/[18px] tabular-nums text-texto/70"></output>
             </div>`).join('')}
     </fieldset>`).join('');
 

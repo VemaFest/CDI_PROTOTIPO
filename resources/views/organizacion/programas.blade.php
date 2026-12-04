@@ -3,7 +3,7 @@
     <section aria-labelledby="titulo-secciones" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1">
             <h2 id="titulo-secciones">Asignaciones por sección</h2>
-            <p class="text-sm/5 text-neutral">Cada participante se asigna a un programa, un grupo y una sección. Datos de ejemplo; no se guardan cambios.</p>
+            <p class="text-sm/5 text-texto/70">Cada participante se asigna a un programa, un grupo y una sección. Datos de ejemplo; no se guardan cambios.</p>
         </div>
 
         <div class="overflow-hidden rounded-lg border border-borde bg-superficie">

@@ -134,3 +134,21 @@
 
     color-scheme: dark;
 }
+
+/*
+ * Tokens derivados (sin colores nuevos). Cada uno apunta a un token de la paleta:
+ * - sobre-secundario: texto e íconos sobre fondos de secundario (menú lateral y barra del celular).
+ * - acento-texto: cifras destacadas en texto grande (3:1) sobre superficie.
+ * Por defecto usan superficie y acento. Donde esa combinación no llega al contraste AA
+ * (Diseño 1 claro: secundario y acento son claros), usan otro token de la misma paleta.
+ */
+:root,
+[data-paleta] {
+    --cdi-sobre-secundario: var(--cdi-superficie);
+    --cdi-acento-texto: var(--cdi-acento);
+}
+
+[data-paleta="d1"]:not(.dark) {
+    --cdi-sobre-secundario: var(--cdi-texto);
+    --cdi-acento-texto: var(--cdi-primario);
+}

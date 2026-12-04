@@ -18,7 +18,7 @@
     <label for="{{ $nombre }}" class="text-sm/5 font-medium">
         {{ $etiqueta }}
         @if ($obligatorio)
-            <span class="font-normal text-neutral">(obligatorio)</span>
+            <span class="font-normal text-texto/70">(obligatorio)</span>
         @endif
     </label>
 
@@ -26,7 +26,7 @@
         $atributosDelControl = $attributes->except('value')->class([
             'h-11 w-full rounded-md border bg-superficie px-3 text-base/6 text-texto focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primario',
             'border-error' => $mensajeDeError,
-            'border-neutral' => ! $mensajeDeError,
+            'border-texto/60' => ! $mensajeDeError,
         ]);
         $valor = old($nombre, $attributes->get('value'));
     @endphp
@@ -59,7 +59,7 @@
     @endif
 
     @if ($ayuda)
-        <p id="{{ $idAyuda }}" class="text-xs/[18px] text-neutral">{{ $ayuda }}</p>
+        <p id="{{ $idAyuda }}" class="text-xs/[18px] text-texto/70">{{ $ayuda }}</p>
     @endif
 
     @if ($mensajeDeError)

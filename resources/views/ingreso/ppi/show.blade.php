@@ -49,7 +49,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="2" class="py-8 text-center text-neutral max-sm:justify-center">Sin movimientos.</td>
+                            <td colspan="2" class="py-8 text-center text-texto/70 max-sm:justify-center">Sin movimientos.</td>
                         </tr>
                     @endforelse
                 </tbody>

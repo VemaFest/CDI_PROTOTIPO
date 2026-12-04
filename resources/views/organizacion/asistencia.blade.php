@@ -10,7 +10,7 @@
         <dl class="grid grid-cols-3 gap-3">
             @foreach ($tipos as $clave => [$tipo, $texto])
                 <div class="flex flex-col gap-1 rounded-lg border border-borde bg-superficie p-4">
-                    <dt class="text-sm/5 text-neutral">{{ $texto }}</dt>
+                    <dt class="text-sm/5 text-texto/70">{{ $texto }}</dt>
                     <dd class="font-titulos text-4xl/[44px] font-bold tabular-nums">{{ $totales[$clave] ?? 0 }}</dd>
                 </div>
             @endforeach
@@ -20,7 +20,7 @@
     <section aria-labelledby="titulo-lista" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1">
             <h2 id="titulo-lista">Lista de la sesión · Grupo 1, 07/12/2026 08:00</h2>
-            <p class="text-sm/5 text-neutral">Datos de ejemplo; el registro no se guarda.</p>
+            <p class="text-sm/5 text-texto/70">Datos de ejemplo; el registro no se guarda.</p>
         </div>
 
         <div class="overflow-hidden rounded-lg border border-borde bg-superficie">

@@ -95,6 +95,17 @@ if (menu) {
     });
 }
 
+/** Diálogos de confirmación: [data-abrir-dialogo="id"] abre el <dialog>; [data-cerrar-dialogo] y Esc lo cierran. */
+document.addEventListener('click', (evento) => {
+    const abrir = evento.target.closest('[data-abrir-dialogo]');
+
+    if (abrir) {
+        document.getElementById(abrir.dataset.abrirDialogo)?.showModal();
+    } else if (evento.target.closest('[data-cerrar-dialogo]')) {
+        evento.target.closest('dialog').close();
+    }
+});
+
 /** La pantalla «Apariencia» carga su propia lógica (paletas del manual y propias). */
 if (document.querySelector('[data-apariencia]')) {
     import('./apariencia.js');

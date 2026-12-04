@@ -7,7 +7,8 @@ test('la lista de solicitudes muestra la convocatoria, el cupo y las acciones', 
         ->assertSee('Seleccionados:')
         ->assertSee('6 de 25')
         ->assertSee('Completar expediente')
-        ->assertSee('Confirmar selección');
+        ->assertSee('Confirmar selección')
+        ->assertSeeInOrder(['Solicitante de ejemplo 8', 'Solicitante de ejemplo 7', 'Solicitante de ejemplo 1']);
 });
 
 test('el formulario registra una solicitud con el expediente incompleto', function () {

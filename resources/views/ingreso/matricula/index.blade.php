@@ -3,7 +3,7 @@
     <section aria-labelledby="titulo-candidatos" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1">
             <h2 id="titulo-candidatos">Candidatos seleccionados</h2>
-            <p class="text-sm/5 text-neutral">Solo se matricula a un candidato con resolución habilitante, expediente completo y sin matrícula activa.</p>
+            <p class="text-sm/5 text-texto/70">Solo se matricula a un candidato con resolución habilitante, expediente completo y sin matrícula activa.</p>
         </div>
 
         <div class="overflow-hidden rounded-lg border border-borde bg-superficie">
@@ -25,7 +25,7 @@
                                 @if ($candidato['matricula'])
                                     <x-estado tipo="exito">Matrícula activa</x-estado>
                                 @elseif ($candidato['impedimento'])
-                                    <span class="text-neutral">{{ $candidato['impedimento'] }}</span>
+                                    <span class="text-texto/70">{{ $candidato['impedimento'] }}</span>
                                 @else
                                     <x-estado tipo="informacion">Puede matricularse</x-estado>
                                 @endif
@@ -40,7 +40,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="4" class="py-8 text-center text-neutral max-sm:justify-center">No hay candidatos seleccionados.</td>
+                            <td colspan="4" class="py-8 text-center text-texto/70 max-sm:justify-center">No hay candidatos seleccionados.</td>
                         </tr>
                     @endforelse
                 </tbody>
@@ -49,7 +49,7 @@
     </section>
 
     <section aria-labelledby="titulo-matriculas" class="flex flex-col gap-4">
-        <h2 id="titulo-matriculas">Matrículas registradas</h2>
+        <h2 id="titulo-matriculas" class="text-xl/7">Matrículas registradas</h2>
 
         <div class="overflow-hidden rounded-lg border border-borde bg-superficie">
             <table class="tabla">
@@ -73,7 +73,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="py-8 text-center text-neutral max-sm:justify-center">No hay matrículas registradas.</td>
+                            <td colspan="5" class="py-8 text-center text-texto/70 max-sm:justify-center">No hay matrículas registradas.</td>
                         </tr>
                     @endforelse
                 </tbody>

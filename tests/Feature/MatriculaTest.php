@@ -17,7 +17,8 @@ test('el formulario muestra la resolución y pide código y correlativo', functi
         ->assertOk()
         ->assertSee('Resolución y expediente')
         ->assertSee('Código del participante')
-        ->assertSee('value="2"', false);
+        ->assertSee('value="2"', false)
+        ->assertDontSee('cuestión pendiente');
 });
 
 test('A1 y A2: no muestra el formulario y rechaza el alta', function (int $expediente) {

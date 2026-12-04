@@ -104,7 +104,7 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td colspan="3" class="py-8 text-center text-neutral max-sm:justify-center">No hay registros.</td>
+                        <td colspan="3" class="py-8 text-center text-texto/70 max-sm:justify-center">No hay registros.</td>
                     </tr>
                 </tbody>
             </table>

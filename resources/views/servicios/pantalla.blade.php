@@ -5,7 +5,7 @@
             <div class="flex flex-col gap-1">
                 <h2 id="titulo-{{ $i }}">{{ $s['titulo'] }}</h2>
                 @isset($s['nota'])
-                    <p class="text-sm/5 text-neutral">{{ $s['nota'] }}</p>
+                    <p class="text-sm/5 text-texto/70">{{ $s['nota'] }}</p>
                 @endisset
             </div>
 
@@ -13,7 +13,7 @@
                 <dl class="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     @foreach ($s['totales'] as $etiqueta => $valor)
                         <div class="flex flex-col gap-1 rounded-lg border border-borde bg-superficie p-4">
-                            <dt class="text-sm/5 text-neutral">{{ $etiqueta }}</dt>
+                            <dt class="text-sm/5 text-texto/70">{{ $etiqueta }}</dt>
                             <dd class="font-titulos text-4xl/[44px] font-bold tabular-nums">{{ $valor }}</dd>
                         </div>
                     @endforeach
