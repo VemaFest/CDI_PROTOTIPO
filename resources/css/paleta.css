@@ -1,0 +1,47 @@
+/*
+ * Paleta activa del sistema: Diseño 2 · Dorado elegante (provisional).
+ * Fuente: docs/lineamientos.md, secciones 2.2 y 2.6.
+ *
+ * Este es el ÚNICO archivo con códigos de color. Para cambiar de paleta,
+ * reemplazar aquí los valores; las vistas usan solo los nombres por función.
+ */
+
+:root {
+    /* Modo claro */
+    --cdi-primario: #90632f;
+    --cdi-secundario: #503a2b;
+    --cdi-acento: #bb8953;
+    --cdi-fondo: #faf7f0;
+    --cdi-superficie: #ffffff;
+    --cdi-texto: #30271d;
+    --cdi-borde: #e6dac7;
+
+    /* Colores funcionales */
+    --cdi-exito: #15803d;
+    --cdi-advertencia: #a16207;
+    --cdi-error: #b91c1c;
+    --cdi-informacion: #1d4ed8;
+    --cdi-neutral: #646464;
+
+    color-scheme: light;
+}
+
+.dark {
+    /* Modo oscuro */
+    --cdi-primario: #e2b777;
+    --cdi-secundario: #b79a80;
+    --cdi-acento: #bb8953;
+    --cdi-fondo: #101010;
+    --cdi-superficie: #1e1e1e;
+    --cdi-texto: #f5f5f5;
+    --cdi-borde: #383838;
+
+    /* Colores funcionales */
+    --cdi-exito: #4ade80;
+    --cdi-advertencia: #facc15;
+    --cdi-error: #f87171;
+    --cdi-informacion: #60a5fa;
+    --cdi-neutral: #a3a3a3;
+
+    color-scheme: dark;
+}

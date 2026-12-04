@@ -1,9 +1,31 @@
 @import 'tailwindcss';
+@import './paleta.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Solo se permiten colores por función, definidos abajo. */
+    --color-*: initial;
+}
+
+/* Tokens por función. Los valores viven en paleta.css. */
+@theme inline {
+    --color-primario: var(--cdi-primario);
+    --color-secundario: var(--cdi-secundario);
+    --color-acento: var(--cdi-acento);
+    --color-fondo: var(--cdi-fondo);
+    --color-superficie: var(--cdi-superficie);
+    --color-texto: var(--cdi-texto);
+    --color-borde: var(--cdi-borde);
+    --color-exito: var(--cdi-exito);
+    --color-advertencia: var(--cdi-advertencia);
+    --color-error: var(--cdi-error);
+    --color-informacion: var(--cdi-informacion);
+    --color-neutral: var(--cdi-neutral);
 }
