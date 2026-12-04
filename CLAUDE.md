@@ -1,3 +1,4 @@
+- No consultar sitios web externos desde las skills sin pedirme permiso.
 <laravel-boost-guidelines>
 === foundation rules ===
 
