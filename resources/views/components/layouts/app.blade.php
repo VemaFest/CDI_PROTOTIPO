@@ -1,7 +1,7 @@
 @props(['titulo', 'grupo' => null, 'proceso' => null])
 
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="es">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -88,6 +88,14 @@
 
                     <x-boton-tema class="max-lg:hidden" />
                 </header>
+
+                @session('exito')
+                    <x-aviso tipo="exito">{{ $value }}</x-aviso>
+                @endsession
+
+                @session('error')
+                    <x-aviso tipo="error">{{ $value }}</x-aviso>
+                @endsession
 
                 {{ $slot }}
             </main>

@@ -5,6 +5,7 @@
     'obligatorio' => false,
     'ayuda' => null,
     'error' => null,
+    'opciones' => null,
 ])
 
 @php
@@ -21,20 +22,41 @@
         @endif
     </label>
 
-    <input
-        id="{{ $nombre }}"
-        name="{{ $nombre }}"
-        type="{{ $tipo }}"
-        value="{{ old($nombre, $attributes->get('value')) }}"
-        @required($obligatorio)
-        @if ($mensajeDeError) aria-invalid="true" @endif
-        @if ($idAyuda || $idError) aria-describedby="{{ trim("{$idAyuda} {$idError}") }}" @endif
-        {{ $attributes->except('value')->class([
+    @php
+        $atributosDelControl = $attributes->except('value')->class([
             'h-11 w-full rounded-md border bg-superficie px-3 text-base/6 text-texto focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primario',
             'border-error' => $mensajeDeError,
             'border-neutral' => ! $mensajeDeError,
-        ]) }}
-    >
+        ]);
+        $valor = old($nombre, $attributes->get('value'));
+    @endphp
+
+    @if ($opciones)
+        <select
+            id="{{ $nombre }}"
+            name="{{ $nombre }}"
+            @required($obligatorio)
+            @if ($mensajeDeError) aria-invalid="true" @endif
+            @if ($idAyuda || $idError) aria-describedby="{{ trim("{$idAyuda} {$idError}") }}" @endif
+            {{ $atributosDelControl }}
+        >
+            <option value="">Seleccione…</option>
+            @foreach ($opciones as $valorDeOpcion => $texto)
+                <option value="{{ $valorDeOpcion }}" @selected((string) $valor === (string) $valorDeOpcion)>{{ $texto }}</option>
+            @endforeach
+        </select>
+    @else
+        <input
+            id="{{ $nombre }}"
+            name="{{ $nombre }}"
+            type="{{ $tipo }}"
+            value="{{ $valor }}"
+            @required($obligatorio)
+            @if ($mensajeDeError) aria-invalid="true" @endif
+            @if ($idAyuda || $idError) aria-describedby="{{ trim("{$idAyuda} {$idError}") }}" @endif
+            {{ $atributosDelControl }}
+        >
+    @endif
 
     @if ($ayuda)
         <p id="{{ $idAyuda }}" class="text-xs/[18px] text-neutral">{{ $ayuda }}</p>

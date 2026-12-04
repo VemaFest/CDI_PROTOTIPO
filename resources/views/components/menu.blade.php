@@ -31,6 +31,14 @@
             '19' => 'Cierre anual y rendición de cuentas',
         ],
     ];
+
+    /** Procesos que ya tienen pantalla. */
+    $rutas = [
+        '01' => 'solicitudes.index',
+        '02' => 'entrevistas.index',
+        '03' => 'ppi.index',
+        '04' => 'matricula.index',
+    ];
 @endphp
 
 <nav aria-label="Procesos" {{ $attributes->merge(['class' => 'flex flex-col gap-6']) }}>
@@ -42,9 +50,9 @@
                 @foreach ($procesos as $numero => $nombre)
                     @php($esActivo = $numero === $activo)
                     <li>
-                        {{-- shortcut: los procesos aún no tienen pantalla; se enlazan a "#" hasta crear sus rutas. --}}
+                        {{-- shortcut: los procesos sin pantalla se enlazan a "#" hasta crear sus rutas. --}}
                         <a
-                            href="#"
+                            href="{{ isset($rutas[$numero]) ? route($rutas[$numero]) : '#' }}"
                             @if ($esActivo) aria-current="page" @endif
                             @class([
                                 'flex min-h-11 items-center gap-3 border-l-[3px] px-4 py-2 text-sm/5 font-medium hover:bg-fondo focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primario lg:min-h-10',

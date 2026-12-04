@@ -71,6 +71,26 @@
     }
 }
 
+/* Acción secundaria con aspecto de enlace (<a> o <button>), con área táctil de 44 px en celular. */
+@layer components {
+    .accion {
+        @apply inline-flex min-h-11 items-center font-medium text-primario underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primario lg:min-h-0;
+    }
+
+    /* Datos de solo lectura en pares etiqueta / valor: <dl class="datos"><div><dt/><dd/></div></dl>. */
+    .datos {
+        @apply grid gap-4 sm:grid-cols-2;
+
+        & dt {
+            @apply text-sm/5 text-neutral;
+        }
+
+        & dd {
+            @apply font-medium;
+        }
+    }
+}
+
 /*
  * Tabla base. En celular (<640 px) cada fila se muestra como tarjeta;
  * cada <td> necesita data-etiqueta con el nombre de su columna.

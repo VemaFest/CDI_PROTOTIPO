@@ -34,13 +34,7 @@
             </div>
         </fieldset>
 
-        <div role="status" class="flex gap-3 rounded-md border border-informacion bg-fondo p-4 text-sm/5">
-            <span aria-hidden="true" class="font-bold text-informacion">i</span>
-            <p>
-                <span class="font-medium text-informacion">Confirmación:</span>
-                revise los datos. La matrícula se guarda completa o no se guarda (RN-03).
-            </p>
-        </div>
+        <x-aviso titulo="Confirmación">revise los datos. La matrícula se guarda completa o no se guarda (RN-03).</x-aviso>
 
         <div class="flex flex-col gap-3 sm:flex-row-reverse">
             <x-boton type="submit">Confirmar matrícula</x-boton>
@@ -75,13 +69,13 @@
                             <td data-etiqueta="Estado">
                                 @switch($estado)
                                     @case('activa')
-                                        <span class="inline-flex items-center gap-1 rounded-full border border-exito px-2 text-xs/5 font-medium text-exito"><span aria-hidden="true">✓</span> Activa</span>
+                                        <x-estado tipo="exito">Activa</x-estado>
                                         @break
                                     @case('pendiente')
-                                        <span class="inline-flex items-center gap-1 rounded-full border border-advertencia px-2 text-xs/5 font-medium text-advertencia"><span aria-hidden="true">!</span> Pendiente</span>
+                                        <x-estado tipo="advertencia">Pendiente</x-estado>
                                         @break
                                     @default
-                                        <span class="inline-flex items-center gap-1 rounded-full border border-error px-2 text-xs/5 font-medium text-error"><span aria-hidden="true">✕</span> Rechazada</span>
+                                        <x-estado tipo="error">Rechazada</x-estado>
                                 @endswitch
                             </td>
                             <td class="text-right">
