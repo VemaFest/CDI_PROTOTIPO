@@ -100,6 +100,31 @@ class Ingreso
         return collect(self::cargar()['expedientes'])->where('seleccionado', true)->count();
     }
 
+    /**
+     * Cifras del dashboard, calculadas de los expedientes (procesos 01 a 04).
+     *
+     * @return array{solicitudes: int, seleccionados: int, matriculados: int, por_matricular: int, sin_completar: int, sin_entrevista: int, entrevistados: int, ppi_sin_enviar: int, ppi_esperando: int, ppi_aprobados: int, ppi_rechazados: int}
+     */
+    public static function resumen(): array
+    {
+        $e = collect(self::cargar()['expedientes']);
+        $matriculados = $e->whereNotNull('matricula')->count();
+
+        return [
+            'solicitudes' => $e->count(),
+            'seleccionados' => self::cantidadSeleccionados(),
+            'matriculados' => $matriculados,
+            'por_matricular' => $e->where('seleccionado', true)->whereNull('matricula')->count(),
+            'sin_completar' => $e->where('expediente_completo', false)->count(),
+            'sin_entrevista' => $e->whereNull('entrevista')->count(),
+            'entrevistados' => $e->whereNotNull('entrevista')->count(),
+            'ppi_aprobados' => $e->where('ppi', 'aprobado')->count(),
+            'ppi_rechazados' => $e->where('ppi', 'rechazado')->count(),
+            'ppi_sin_enviar' => $e->where('ppi', 'sin_enviar')->count(),
+            'ppi_esperando' => $e->where('ppi', 'enviado')->count(),
+        ];
+    }
+
     public static function siguienteCorrelativo(): int
     {
         return collect(self::cargar()['expedientes'])->max('matricula.correlativo') + 1;

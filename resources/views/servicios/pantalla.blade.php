@@ -1,5 +1,5 @@
 {{-- Procesos 09 a 17 · Servicios y seguimiento. Datos de ejemplo; una celda es texto o [tipo, texto] de estado. --}}
-<x-layouts.app :titulo="$titulo" grupo="Servicios y seguimiento" :proceso="$proceso">
+<x-layouts.app :titulo="$titulo" :grupo="$grupo ?? 'Servicios y seguimiento'" :proceso="$proceso">
     @foreach ($secciones as $i => $s)
         <section aria-labelledby="titulo-{{ $i }}" class="flex flex-col gap-4">
             <div class="flex flex-col gap-1">

@@ -12,7 +12,7 @@ namespace App\Models;
 class Servicios
 {
     /**
-     * @return array{proceso: string, titulo: string, secciones: list<array{titulo: string, nota?: string, totales?: array<string, int|string>, columnas: list<string>, filas: list<list<string|array{0: string, 1: string}>>}>}|null
+     * @return array{grupo?: string, proceso: string, titulo: string, secciones: list<array{titulo: string, nota?: string, totales?: array<string, int|string>, columnas: list<string>, filas: list<list<string|array{0: string, 1: string}>>}>}|null
      */
     public static function pantalla(string $clave): ?array
     {
@@ -146,6 +146,41 @@ class Servicios
                         [$p(1), 'Evaluación de ejemplo 1', '85 %', ['exito', 'Registrado']],
                         [$p(2), 'Evaluación de ejemplo 1', '70 %', ['neutral', 'Sin reconocimiento']],
                     ],
+                ],
+            ]],
+            'continuidad' => ['grupo' => 'Cierre', 'proceso' => '18', 'titulo' => 'Continuidad, baja o graduación', 'secciones' => [
+                [
+                    'titulo' => 'Resoluciones del padrón',
+                    'nota' => 'Resolución del Director por participante. Datos de ejemplo; no se guardan.',
+                    'totales' => ['Vigentes' => 22, 'Bajas' => 1, 'Graduados' => 2],
+                    'columnas' => ['Participante', 'Resolución', 'Fecha', 'Estado'],
+                    'filas' => [
+                        [$p(1), 'Continuidad', '01/12/2026', ['exito', 'Registrada']],
+                        [$p(2), 'Baja', '28/11/2026', ['error', 'Registrada']],
+                        [$p(3), 'Graduación', '—', ['advertencia', 'Pendiente de resolución']],
+                    ],
+                ],
+                [
+                    'titulo' => 'Proyección del siguiente ciclo',
+                    'columnas' => ['Concepto', 'Cantidad'],
+                    'filas' => [['Participantes que continúan', '22'], ['Cupos que se liberan', '3']],
+                ],
+            ]],
+            'cierre' => ['grupo' => 'Cierre', 'proceso' => '19', 'titulo' => 'Cierre anual y rendición de cuentas', 'secciones' => [
+                [
+                    'titulo' => 'Cierre anual 2026',
+                    'nota' => 'Preparación, revisión del informe y aprobación del Director. Datos de ejemplo.',
+                    'columnas' => ['Paso', 'Responsable', 'Estado'],
+                    'filas' => [
+                        ['Preparar cierre', 'Responsable de cierre', ['exito', 'Hecho']],
+                        ['Revisar informe', 'Revisor autorizado', ['advertencia', 'En revisión']],
+                        ['Aprobar cierre', 'Director', ['neutral', 'Pendiente']],
+                    ],
+                ],
+                [
+                    'titulo' => 'Historial de cierres',
+                    'columnas' => ['Año', 'Aprobado', 'Estado'],
+                    'filas' => [['2025', '20/12/2025', ['exito', 'Aprobado']]],
                 ],
             ]],
         ];

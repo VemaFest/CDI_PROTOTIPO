@@ -82,3 +82,24 @@ document.addEventListener('keydown', (evento) => {
         cambiarMenu(false);
     }
 });
+
+/**
+ * El menú conserva su posición de desplazamiento entre pantallas (sessionStorage)
+ * y deja visible el proceso activo.
+ */
+if (menu) {
+    menu.scrollTop = Number(sessionStorage.menuScroll) || 0;
+    menu.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
+    addEventListener('pagehide', () => {
+        sessionStorage.menuScroll = menu.scrollTop;
+    });
+}
+
+/** La pantalla «Apariencia» carga su propia lógica (paletas del manual y propias). */
+if (document.querySelector('[data-apariencia]')) {
+    import('./apariencia.js');
+}
+
+if (document.querySelector('[data-token]')) {
+    import('./muestra-paleta.js');
+}

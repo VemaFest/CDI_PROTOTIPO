@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EntrevistaController;
+use App\Http\Controllers\InicioController;
 use App\Http\Controllers\MatriculaController;
 use App\Http\Controllers\OrganizacionController;
 use App\Http\Controllers\PpiController;
@@ -9,11 +10,10 @@ use App\Http\Controllers\SolicitudController;
 use App\Models\Ingreso;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', InicioController::class)->name('inicio');
 
 Route::view('/muestra', 'muestra')->name('muestra');
+Route::view('/apariencia', 'apariencia')->name('apariencia');
 
 Route::prefix('ingreso')->whereNumber('expediente')->group(function () {
     Route::controller(SolicitudController::class)->prefix('solicitudes')->name('solicitudes.')->group(function () {
@@ -60,6 +60,6 @@ Route::controller(OrganizacionController::class)->prefix('organizacion')->group(
     Route::get('/transporte', 'transporte')->name('transporte.index');
 });
 
-foreach (['familia', 'cocina', 'salud', 'reembolsos', 'ayudas', 'patrocinio', 'iglesia', 'seguimiento', 'resultados'] as $clave) {
+foreach (['familia', 'cocina', 'salud', 'reembolsos', 'ayudas', 'patrocinio', 'iglesia', 'seguimiento', 'resultados', 'continuidad', 'cierre'] as $clave) {
     Route::get("/servicios/{$clave}", [ServiciosController::class, 'mostrar'])->defaults('clave', $clave)->name("{$clave}.index");
 }

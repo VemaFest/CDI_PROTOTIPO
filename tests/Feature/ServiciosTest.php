@@ -15,4 +15,6 @@ test('cada pantalla de servicios y seguimiento carga y se enlaza en el menú', f
     'iglesia' => ['iglesia.index', 'Participación en actividades'],
     'seguimiento' => ['seguimiento.index', 'Apoyo acordado'],
     'resultados' => ['resultados.index', 'Indicador del período'],
+    'continuidad' => ['continuidad.index', 'Resoluciones del padrón'],
+    'cierre' => ['cierre.index', 'Historial de cierres'],
 ]);

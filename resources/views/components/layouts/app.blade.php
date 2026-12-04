@@ -10,6 +10,21 @@
 
         {{-- Aplica el tema antes de pintar para evitar el parpadeo. --}}
         <script>
+            // Apariencias propias (localStorage.paletasPropias): se vuelcan como variables --cdi-* por id.
+            window.cdiEstilosPropios = () => {
+                let lista = [];
+                try { lista = JSON.parse(localStorage.paletasPropias || '[]'); } catch (e) {}
+                const reglas = (modo) => Object.entries(modo || {})
+                    .filter(([k, v]) => /^[a-z]+$/.test(k) && /^#[0-9a-f]{6}$/i.test(v))
+                    .map(([k, v]) => `--cdi-${k}:${v}`).join(';');
+                const estilo = document.getElementById('paleta-propia') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'paleta-propia' }));
+                estilo.textContent = lista.filter((p) => /^p-\d+$/.test(p.id)).map((p) => {
+                    const sel = `[data-paleta="${p.id}"][data-paleta="${p.id}"]`;
+                    return `${sel}{${reglas(p.claro)}}${sel}.dark{${reglas(p.oscuro)}}`;
+                }).join('');
+            };
+            window.cdiEstilosPropios();
+            document.documentElement.dataset.paleta = localStorage.paleta || 'd2';
             document.documentElement.classList.toggle(
                 'dark',
                 localStorage.theme === 'dark' ||
