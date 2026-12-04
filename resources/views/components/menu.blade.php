@@ -42,6 +42,15 @@
         '06' => 'actividades.index',
         '07' => 'asistencia.index',
         '08' => 'transporte.index',
+        '09' => 'familia.index',
+        '10' => 'cocina.index',
+        '11' => 'salud.index',
+        '12' => 'reembolsos.index',
+        '13' => 'ayudas.index',
+        '14' => 'patrocinio.index',
+        '15' => 'iglesia.index',
+        '16' => 'seguimiento.index',
+        '17' => 'resultados.index',
     ];
 @endphp
 
