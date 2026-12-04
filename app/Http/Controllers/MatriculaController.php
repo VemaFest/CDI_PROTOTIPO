@@ -48,6 +48,14 @@ class MatriculaController extends Controller
         ]);
     }
 
+    /** A3: el actor cancela antes de guardar; no se crea matrícula ni se altera el candidato. */
+    public function cancelar(int $expediente): RedirectResponse
+    {
+        $candidato = Ingreso::expediente($expediente);
+
+        return to_route('matricula.index')->with('aviso', "Se canceló la matrícula de {$candidato['solicitante']}. No se guardó nada.");
+    }
+
     /** Pasos 7 y 8: vuelve a validar las condiciones y registra la matrícula completa o no la registra (A4). */
     public function store(MatriculaRequest $request, int $expediente): RedirectResponse
     {

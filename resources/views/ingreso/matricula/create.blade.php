@@ -63,7 +63,7 @@
 
             <div class="flex flex-col gap-3 sm:flex-row-reverse">
                 <x-boton type="submit">Revisar y confirmar</x-boton>
-                <x-boton variante="secundario" :href="route('matricula.index')">Cancelar</x-boton>
+                <x-boton variante="secundario" :href="route('matricula.cancelar', $candidato['id'])">Cancelar</x-boton>
             </div>
         </form>
     @endif

@@ -71,6 +71,12 @@ class Ingreso
         session(['ingreso' => $datos]);
     }
 
+    /** Descarta los cambios de la sesión; la próxima lectura vuelve a los datos de ejemplo. */
+    public static function restablecer(): void
+    {
+        session()->forget('ingreso');
+    }
+
     /**
      * @return Expediente
      */

@@ -38,6 +38,10 @@
         '02' => 'entrevistas.index',
         '03' => 'ppi.index',
         '04' => 'matricula.index',
+        '05' => 'programas.index',
+        '06' => 'actividades.index',
+        '07' => 'asistencia.index',
+        '08' => 'transporte.index',
     ];
 @endphp
 

@@ -57,3 +57,10 @@ test('confirmar registra la matrícula una sola vez (RN-02)', function () {
 
     expect(Ingreso::expediente(1)['matricula']['codigo'])->toBe('Nuevo-1');
 });
+
+test('cancelar avisa que no se guardó nada (A3)', function () {
+    $this->get(route('matricula.cancelar', 1))->assertRedirect(route('matricula.index'));
+
+    $this->get(route('matricula.index'))->assertSee('Se canceló la matrícula de Solicitante de ejemplo 1. No se guardó nada.');
+    expect(Ingreso::expediente(1)['matricula'])->toBeNull();
+});

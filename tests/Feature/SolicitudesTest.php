@@ -36,3 +36,16 @@ test('solo se selecciona con el expediente completo', function () {
 
     $this->get(route('solicitudes.index'))->assertSee('7 de 25');
 });
+
+test('restablecer vuelve a los datos de ejemplo', function () {
+    $this->patch(route('solicitudes.seleccion', 7));
+
+    $this->from(route('solicitudes.index'))
+        ->post(route('ingreso.restablecer'))
+        ->assertRedirect(route('solicitudes.index'));
+
+    $this->get(route('solicitudes.index'))
+        ->assertSee('Se restablecieron los datos de ejemplo.')
+        ->assertSee('6 de 25')
+        ->assertSee('Restablecer datos de ejemplo');
+});

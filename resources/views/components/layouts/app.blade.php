@@ -97,10 +97,21 @@
                     <x-aviso tipo="error">{{ $value }}</x-aviso>
                 @endsession
 
+                @session('aviso')
+                    <x-aviso>{{ $value }}</x-aviso>
+                @endsession
+
                 {{ $slot }}
             </main>
 
-            <footer class="border-t border-borde px-4 py-6 text-center text-sm/5 text-neutral">
+            <footer class="flex flex-col items-center gap-4 border-t border-borde px-4 py-6 text-center text-sm/5 text-neutral">
+                @if ($grupo === 'Ingreso')
+                    <form method="POST" action="{{ route('ingreso.restablecer') }}">
+                        @csrf
+                        <x-boton type="submit" variante="secundario">Restablecer datos de ejemplo</x-boton>
+                    </form>
+                @endif
+
                 <p class="italic">«Yo soy el pan de vida» · Juan 6:35</p>
             </footer>
         </div>
