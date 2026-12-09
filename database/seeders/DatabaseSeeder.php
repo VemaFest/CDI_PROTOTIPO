@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
         Auth::setUser($usuario);
 
         try {
-            $this->call([CatalogoSeeder::class, DatosPruebaSeeder::class]);
+            $this->call([CatalogoSeeder::class, DatosPruebaSeeder::class, IngresoSeeder::class]);
         } finally {
             Auth::forgetGuards();
         }

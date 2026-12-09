@@ -2,73 +2,107 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BitacoraEnvioPpi;
+use App\Models\BitacoraRespuestaCompassion;
+use App\Models\EnvioPpi;
+use App\Models\EstadoEnvioPpi;
+use App\Models\EstadoRespuestaCompassion;
 use App\Models\Ingreso;
+use App\Models\RespuestaCompassion;
+use App\Models\Solicitud;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
-/** Proceso 03 · Envío del PPI y respuesta de Compassion. */
+/** Proceso 03 · Envío del PPI y respuesta de Compassion: tablas envio_ppi y respuesta_compassion. */
 class PpiController extends Controller
 {
     public function index(): View
     {
         return view('ingreso.ppi.index', [
-            'expedientes' => collect(Ingreso::cargar()['expedientes'])->whereNotNull('entrevista'),
+            'solicitudes' => Ingreso::solicitudes()->whereNotNull('entrevista'),
         ]);
     }
 
-    public function show(int $expediente): View
+    public function show(Solicitud $solicitud): View
     {
-        return view('ingreso.ppi.show', ['expediente' => $this->entrevistado($expediente)]);
-    }
+        $this->exigirEntrevista($solicitud);
 
-    public function envio(int $expediente): RedirectResponse
-    {
-        $solicitud = $this->entrevistado($expediente);
-
-        if ($solicitud['ppi'] !== 'sin_enviar') {
-            return to_route('ppi.show', $expediente)->with('error', 'El PPI ya fue enviado; no se registró otro envío.');
-        }
-
-        Ingreso::actualizar($expediente, [
-            'ppi' => 'enviado',
-            'historial_ppi' => [...$solicitud['historial_ppi'], ['fecha' => now()->format('d/m/Y'), 'evento' => 'PPI enviado al facilitador.']],
+        return view('ingreso.ppi.show', [
+            'solicitud' => $solicitud,
+            'resultados' => EstadoRespuestaCompassion::whereIn('codigo', ['APROBADO', 'RECHAZADO'])->pluck('nombre', 'id_estado_respuesta_compassion')->all(),
         ]);
-
-        return to_route('ppi.show', $expediente)->with('exito', 'Envío del PPI registrado.');
     }
 
-    public function respuesta(Request $request, int $expediente): RedirectResponse
+    public function envio(Request $request, Solicitud $solicitud): RedirectResponse
     {
-        $solicitud = $this->entrevistado($expediente);
+        $this->exigirEntrevista($solicitud);
+        $colaborador = Ingreso::colaboradorActual();
 
-        if ($solicitud['ppi'] !== 'enviado') {
-            return to_route('ppi.show', $expediente)->with('error', 'Solo se registra la respuesta de un PPI enviado y sin respuesta.');
+        if ($solicitud->estadoPpi() !== 'sin_enviar') {
+            return to_route('ppi.show', $solicitud)->with('error', 'El PPI ya fue enviado; no se registró otro envío.');
         }
 
-        $validados = $request->validate([
-            'resultado' => ['required', Rule::in(['aprobado', 'rechazado'])],
+        $datos = $request->validate([
+            'destinatario' => ['required', 'email', 'max:200'],
+            'fecha_envio' => ['required', 'date', 'before_or_equal:today'],
+            'observaciones' => ['nullable', 'string', 'max:500'],
         ], Ingreso::MENSAJES_DE_VALIDACION);
 
-        Ingreso::actualizar($expediente, [
-            'ppi' => $validados['resultado'],
-            'historial_ppi' => [...$solicitud['historial_ppi'], ['fecha' => now()->format('d/m/Y'), 'evento' => "Respuesta de Compassion: {$validados['resultado']}."]],
-        ]);
+        DB::transaction(function () use ($solicitud, $datos, $colaborador): void {
+            $archivos = $solicitud->entrevista->rutasArchivo;
 
-        return to_route('ppi.show', $expediente)->with('exito', 'Respuesta de Compassion registrada.');
+            $envio = EnvioPpi::create([
+                'id_solicitud' => $solicitud->id_solicitud,
+                'id_estado_envio_ppi' => Ingreso::estado(EstadoEnvioPpi::class, 'ENVIADO'),
+                'fecha_envio' => $datos['fecha_envio'],
+                'destinatario' => $datos['destinatario'],
+                'ruta_ppi_enviado' => $archivos?->archivo_ppi,
+                'ruta_foto_participante_enviada' => $archivos?->foto_participante,
+                'ruta_foto_vivienda_enviada' => $archivos?->foto_vivienda,
+                'observaciones' => $datos['observaciones'] ?? null,
+                'id_colaborador_remitente' => $colaborador,
+            ]);
+
+            BitacoraEnvioPpi::create(['id_envio' => $envio->id_envio, 'id_estado_nuevo' => $envio->id_estado_envio_ppi, 'id_usuario' => Auth::id(), 'fecha_cambio' => now()]);
+        });
+
+        return to_route('ppi.show', $solicitud)->with('exito', 'Envío del PPI registrado.');
     }
 
-    /**
-     * El PPI se envía solo después de registrar la entrevista (proceso 02).
-     *
-     * @return array<string, mixed>
-     */
-    private function entrevistado(int $expediente): array
+    public function respuesta(Request $request, Solicitud $solicitud): RedirectResponse
     {
-        $solicitud = Ingreso::expediente($expediente);
-        abort_if($solicitud['entrevista'] === null, 404);
+        $this->exigirEntrevista($solicitud);
+        $colaborador = Ingreso::colaboradorActual();
 
-        return $solicitud;
+        if ($solicitud->estadoPpi() !== 'enviado') {
+            return to_route('ppi.show', $solicitud)->with('error', 'Solo se registra la respuesta de un PPI enviado y sin respuesta.');
+        }
+
+        $datos = $request->validate([
+            'id_estado_respuesta_compassion' => ['required', 'exists:estado_respuesta_compassion,id_estado_respuesta_compassion'],
+            'fecha_respuesta' => ['required', 'date', 'before_or_equal:today'],
+            'porcentaje_ppi' => ['nullable', 'numeric', 'between:0,100'],
+            'observaciones' => ['nullable', 'string', 'max:500'],
+        ], Ingreso::MENSAJES_DE_VALIDACION);
+
+        DB::transaction(function () use ($solicitud, $datos, $colaborador): void {
+            $respuesta = RespuestaCompassion::updateOrCreate(
+                ['id_envio' => $solicitud->ultimoEnvio()->id_envio],
+                [...$datos, 'id_colaborador_registra_respuesta' => $colaborador],
+            );
+
+            BitacoraRespuestaCompassion::create(['id_respuesta_compassion' => $respuesta->id_respuesta_compassion, 'id_estado_nuevo' => $respuesta->id_estado_respuesta_compassion, 'id_usuario' => Auth::id(), 'fecha_cambio' => now()]);
+        });
+
+        return to_route('ppi.show', $solicitud)->with('exito', 'Respuesta de Compassion registrada.');
+    }
+
+    /** El PPI se envía solo después de registrar la entrevista (proceso 02). */
+    private function exigirEntrevista(Solicitud $solicitud): void
+    {
+        abort_if($solicitud->entrevista === null, 404);
     }
 }

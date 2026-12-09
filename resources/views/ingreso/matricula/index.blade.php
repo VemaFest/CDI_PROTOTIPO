@@ -1,4 +1,4 @@
-{{-- Proceso 04 · Matrícula (CU-04.1). Datos de ejemplo. --}}
+{{-- Proceso 04 · Matrícula (CU-04.1). --}}
 <x-layouts.app titulo="Matrícula" grupo="Ingreso" proceso="04">
     <section aria-labelledby="titulo-candidatos" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1">
@@ -17,23 +17,24 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($candidatos as $candidato)
+                    @forelse ($solicitudes as $solicitud)
+                        @php($impedimento = $solicitud->impedimentoDeMatricula())
                         <tr>
-                            <td data-etiqueta="Candidato" class="font-medium">{{ $candidato['solicitante'] }}</td>
-                            <td data-etiqueta="Resolución (PPI)"><x-estado-ppi :estado="$candidato['ppi']" /></td>
+                            <td data-etiqueta="Candidato" class="font-medium">{{ $solicitud->candidato->nombre_completo }}</td>
+                            <td data-etiqueta="Resolución (PPI)"><x-estado-ppi :estado="$solicitud->estadoPpi()" /></td>
                             <td data-etiqueta="Situación">
-                                @if ($candidato['matricula'])
+                                @if ($participantes->contains('id_participante', $solicitud->id_candidato))
                                     <x-estado tipo="exito">Matrícula activa</x-estado>
-                                @elseif ($candidato['impedimento'])
-                                    <span class="text-texto/70">{{ $candidato['impedimento'] }}</span>
+                                @elseif ($impedimento)
+                                    <span class="text-texto/70">{{ $impedimento }}</span>
                                 @else
                                     <x-estado tipo="informacion">Puede matricularse</x-estado>
                                 @endif
                             </td>
                             <td class="text-right">
-                                @unless ($candidato['impedimento'])
-                                    <a href="{{ route('matricula.create', $candidato['id']) }}" class="accion">
-                                        Registrar matrícula<span class="sr-only"> de {{ $candidato['solicitante'] }}</span>
+                                @unless ($impedimento)
+                                    <a href="{{ route('matricula.create', $solicitud) }}" class="accion">
+                                        Registrar matrícula<span class="sr-only"> de {{ $solicitud->candidato->nombre_completo }}</span>
                                     </a>
                                 @endunless
                             </td>
@@ -63,13 +64,13 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($matriculas as $participante)
+                    @forelse ($participantes as $participante)
                         <tr>
-                            <td data-etiqueta="Código" class="font-medium">{{ $participante['matricula']['codigo'] }}</td>
-                            <td data-etiqueta="Participante">{{ $participante['solicitante'] }}</td>
-                            <td data-etiqueta="Correlativo" class="text-right tabular-nums">{{ $participante['matricula']['correlativo'] }}</td>
-                            <td data-etiqueta="Fecha" class="tabular-nums">{{ $participante['matricula']['fecha'] }}</td>
-                            <td data-etiqueta="Estado"><x-estado tipo="exito">Activa</x-estado></td>
+                            <td data-etiqueta="Código" class="font-medium">{{ $participante->codigo_participante }}</td>
+                            <td data-etiqueta="Participante">{{ $participante->persona->nombre_completo }}</td>
+                            <td data-etiqueta="Correlativo" class="text-right tabular-nums">{{ $participante->correlativo_matricula }}</td>
+                            <td data-etiqueta="Fecha" class="tabular-nums">{{ $participante->fecha_matricula->format('d/m/Y') }}</td>
+                            <td data-etiqueta="Estado"><x-estado :tipo="$participante->estadoParticipante->codigo === 'ACTIVO' ? 'exito' : 'neutral'">{{ $participante->estadoParticipante->nombre }}</x-estado></td>
                         </tr>
                     @empty
                         <tr>

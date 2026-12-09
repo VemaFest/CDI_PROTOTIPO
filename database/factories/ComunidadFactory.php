@@ -14,7 +14,7 @@ class ComunidadFactory extends Factory
     public function definition(): array
     {
         return [
-            'nombre_comunidad' => 'PR-'.fake()->unique()->numerify('######'),
+            'nombre_comunidad' => 'Comunidad de prueba '.fake()->unique()->numerify('####'),
         ];
     }
 }

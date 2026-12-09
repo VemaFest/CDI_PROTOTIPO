@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Database\Factories\PersonaFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -89,5 +90,10 @@ class Persona extends ModelBase
     public function entregasCheque(): HasMany
     {
         return $this->hasMany(EntregaCheque::class, 'id_cuidador_receptor', 'id_persona');
+    }
+
+    protected function nombreCompleto(): Attribute
+    {
+        return Attribute::get(fn (): string => implode(' ', array_filter([$this->primer_nombre, $this->segundo_nombre, $this->primer_apellido, $this->segundo_apellido])));
     }
 }

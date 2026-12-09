@@ -1,6 +1,11 @@
 <?php
 
+use App\Models\Solicitud;
+use App\Models\User;
+use Database\Seeders\CatalogoSeeder;
+use Database\Seeders\IngresoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Tests\TestCase;
 
 /*
@@ -44,7 +49,16 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/** Catálogos, usuario «test» y la convocatoria vigente con los 8 casos de ejemplo. */
+function sembrarIngreso(): void
 {
-    // ..
+    Auth::setUser(User::factory()->create(['username' => 'test']));
+    test()->seed([CatalogoSeeder::class, IngresoSeeder::class]);
+    Auth::forgetGuards();
+}
+
+/** Solicitud de ejemplo número $n (1 a 8). */
+function solicitud(int $n): Solicitud
+{
+    return Solicitud::where('correlativo', "S-0{$n}")->sole();
 }

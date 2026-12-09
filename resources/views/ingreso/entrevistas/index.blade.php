@@ -1,4 +1,4 @@
-{{-- Proceso 02 · Entrevista y ficha PPI. Datos de ejemplo. --}}
+{{-- Proceso 02 · Entrevista y ficha PPI. --}}
 <x-layouts.app titulo="Entrevista y ficha PPI" grupo="Ingreso" proceso="02">
     <section aria-labelledby="titulo-entrevistas" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1">
@@ -18,21 +18,21 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($expedientes as $expediente)
+                    @forelse ($solicitudes as $solicitud)
                         <tr>
-                            <td data-etiqueta="Candidato" class="font-medium">{{ $expediente['solicitante'] }}</td>
-                            <td data-etiqueta="Cuidador">{{ $expediente['cuidador'] }}</td>
+                            <td data-etiqueta="Candidato" class="font-medium">{{ $solicitud->candidato->nombre_completo }}</td>
+                            <td data-etiqueta="Cuidador">{{ $solicitud->vinculo()?->cuidador->nombre_completo ?? '—' }}</td>
                             <td data-etiqueta="Entrevista">
-                                @if ($expediente['entrevista'])
+                                @if ($solicitud->entrevista)
                                     <x-estado tipo="exito">Registrada</x-estado>
                                 @else
                                     <x-estado tipo="advertencia">Pendiente</x-estado>
                                 @endif
                             </td>
-                            <td data-etiqueta="Fecha" class="tabular-nums">{{ $expediente['entrevista']['fecha'] ?? '—' }}</td>
+                            <td data-etiqueta="Fecha" class="tabular-nums">{{ $solicitud->entrevista?->fecha_entrevista->format('d/m/Y') ?? '—' }}</td>
                             <td class="text-right">
-                                <a href="{{ route('entrevistas.show', $expediente['id']) }}" class="accion">
-                                    {{ $expediente['entrevista'] ? 'Ver expediente' : 'Registrar entrevista' }}<span class="sr-only"> de {{ $expediente['solicitante'] }}</span>
+                                <a href="{{ route('entrevistas.show', $solicitud) }}" class="accion">
+                                    {{ $solicitud->entrevista ? 'Ver expediente' : 'Registrar entrevista' }}<span class="sr-only"> de {{ $solicitud->candidato->nombre_completo }}</span>
                                 </a>
                             </td>
                         </tr>

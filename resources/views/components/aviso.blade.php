@@ -7,7 +7,7 @@
 @endphp
 
 {{-- Aviso con ícono y texto, además del color (manual de identidad, 2.6). --}}
-<div role="{{ $tipo === 'error' ? 'alert' : 'status' }}" {{ $attributes->class(['flex gap-3 rounded-md border bg-fondo p-4 text-sm/5', $borde]) }}>
+<div role="{{ $tipo === 'error' ? 'alert' : 'status' }}" {{ $attributes->class(['flex gap-3 rounded-md border bg-superficie p-4 text-sm/5', $borde]) }}>
     <span aria-hidden="true" @class(['font-bold', $color])>{{ $icono }}</span>
     <p>
         @if ($titulo)

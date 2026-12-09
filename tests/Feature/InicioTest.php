@@ -1,6 +1,11 @@
 <?php
 
 use App\Models\Ingreso;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
+beforeEach(fn () => sembrarIngreso());
 
 test('el dashboard calcula las cifras de los datos de ejemplo y enlaza los procesos', function () {
     expect(Ingreso::resumen())->toMatchArray(['solicitudes' => 8, 'seleccionados' => 6, 'matriculados' => 1, 'por_matricular' => 5, 'entrevistados' => 5, 'ppi_aprobados' => 3, 'ppi_rechazados' => 1, 'ppi_esperando' => 1]);
@@ -42,10 +47,4 @@ test('el menú pone Inicio arriba y despliega solo el grupo activo', function ()
 
     expect($abiertos(route('matricula.index')))->toBe(1)
         ->and($abiertos(route('inicio')))->toBe(0);
-});
-
-test('restablecer pide confirmación antes de enviar el formulario', function () {
-    $this->get(route('solicitudes.index'))
-        ->assertSee('data-abrir-dialogo="confirmar-restablecer"', false)
-        ->assertSee('¿Restablecer los datos de ejemplo?');
 });

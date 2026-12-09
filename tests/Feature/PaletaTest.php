@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\File;
 
 /**
- * Devuelve las variables --cdi-* declaradas dentro del bloque CSS indicado.
+ * Declaraciones --cdi-* (HEX o referencia a otra variable) del bloque CSS indicado.
  *
  * @return array<string, string>
  */
@@ -13,11 +13,10 @@ function variablesDePaleta(string $selector): array
 
     preg_match('/(?:^|\n)'.preg_quote($selector, '/').'\s*\{([^}]*)\}/', $css, $bloque);
 
-    preg_match_all('/--cdi-([a-z]+):\s*(#[0-9a-fA-F]{6})/', $bloque[1] ?? '', $coincidencias, PREG_SET_ORDER);
+    preg_match_all('/--cdi-([a-z-]+):\s*(#[0-9a-fA-F]{6}|var\(--cdi-[a-z-]+\))/', $bloque[1] ?? '', $coincidencias, PREG_SET_ORDER);
 
     return collect($coincidencias)->mapWithKeys(fn (array $c): array => [$c[1] => $c[2]])->all();
 }
-
 function luminanciaRelativa(string $hex): float
 {
     $canales = array_map(function (string $par): float {
@@ -36,8 +35,8 @@ function relacionDeContraste(string $colorA, string $colorB): float
     return (max($luminancias) + 0.05) / (min($luminancias) + 0.05);
 }
 
-test('la página de inicio responde y muestra el botón de tema', function () {
-    $this->get('/')
+test('la página muestra el botón de tema', function () {
+    $this->get(route('apariencia'))
         ->assertOk()
         ->assertSee('data-cambiar-tema', false);
 });
@@ -54,87 +53,29 @@ test('ninguna vista contiene códigos de color HEX', function () {
 });
 
 /**
- * Variables de una de las cinco paletas en un modo, con los colores funcionales comunes.
+ * Colores del Diseño 6 en un modo, con las referencias entre variables ya resueltas.
  *
  * @return array<string, string>
  */
-function paletaCompleta(string $clave, string $modo): array
+function paletaCompleta(string $modo): array
 {
-    $oscuro = $modo === 'oscuro';
-    $propios = $clave === 'd2'
-        ? ($oscuro ? '.dark, [data-paleta="d2"].dark' : ':root, [data-paleta="d2"]')
-        : "[data-paleta=\"{$clave}\"]".($oscuro ? '.dark' : '');
+    $variables = variablesDePaleta(":root,\n[data-paleta]");
 
-    return variablesDePaleta($propios) + variablesDePaleta($oscuro ? ".dark,\n[data-paleta].dark" : ":root,\n[data-paleta]");
-}
-
-dataset('paletas', fn (): array => collect(['d1', 'd2', 'd3', 'd4', 'd5'])
-    ->crossJoin(['claro', 'oscuro'])
-    ->mapWithKeys(fn (array $c): array => ["{$c[0]} {$c[1]}" => $c])
-    ->all());
-
-test('cada paleta define todas las variantes en claro y oscuro', function (string $clave, string $modo) {
-    expect(paletaCompleta($clave, $modo))->toHaveKeys(['primario', 'secundario', 'acento', 'fondo', 'superficie', 'texto', 'borde', 'exito', 'advertencia', 'error', 'informacion', 'neutral']);
-})->with('paletas');
-
-test('las 5 paletas cumplen contraste AA en botón primario, texto y colores funcionales', function (string $clave, string $modo) {
-    $p = paletaCompleta($clave, $modo);
-
-    $pares = [['primario', 'superficie'], ['texto', 'fondo'], ['texto', 'superficie']];
-    foreach (['exito', 'advertencia', 'error', 'informacion', 'neutral'] as $funcional) {
-        $pares[] = [$funcional, 'superficie'];
+    if ($modo === 'oscuro') {
+        $variables = array_merge($variables, variablesDePaleta(".dark,\n[data-paleta].dark"));
     }
 
-    foreach ($pares as [$a, $b]) {
-        expect(relacionDeContraste($p[$a], $p[$b]))->toBeGreaterThanOrEqual(4.5, "{$clave} {$modo}: {$a} sobre {$b}");
-    }
-})->with('paletas');
+    $variables = array_merge($variables, variablesDePaleta('[data-paleta="d6"]'));
 
-test('incumplimientos de contraste conocidos del manual (pendientes de decidir con el equipo)', function () {
-    $fallos = [];
-
-    foreach (['d1', 'd2', 'd3', 'd4', 'd5'] as $clave) {
-        foreach (['claro', 'oscuro'] as $modo) {
-            $p = paletaCompleta($clave, $modo);
-            $revisiones = ['secundario sobre superficie' => [$p['secundario'], $p['superficie'], 4.5], 'acento sobre superficie (3:1)' => [$p['acento'], $p['superficie'], 3.0]];
-            foreach (['exito', 'advertencia', 'error', 'informacion', 'neutral'] as $funcional) {
-                $revisiones["{$funcional} sobre fondo"] = [$p[$funcional], $p['fondo'], 4.5];
-            }
-
-            foreach ($revisiones as $nombre => [$a, $b, $minimo]) {
-                if (relacionDeContraste($a, $b) < $minimo) {
-                    $fallos[] = "{$clave} {$modo}: {$nombre}";
-                }
-            }
-        }
+    if ($modo === 'oscuro') {
+        $variables = array_merge($variables, variablesDePaleta('[data-paleta="d6"].dark'));
     }
 
-    expect($fallos)->toBe([
-        'd1 claro: secundario sobre superficie',
-        'd1 claro: acento sobre superficie (3:1)',
-        'd1 claro: advertencia sobre fondo',
-        'd3 claro: exito sobre fondo',
-        'd3 claro: advertencia sobre fondo',
-        'd4 claro: advertencia sobre fondo',
-        'd5 claro: exito sobre fondo',
-        'd5 claro: advertencia sobre fondo',
-    ]);
-});
+    $resolver = function (string $valor) use (&$resolver, $variables): string {
+        return preg_match('/var\(--cdi-([a-z-]+)\)/', $valor, $c) ? $resolver($variables[$c[1]]) : $valor;
+    };
 
-/** Token de paleta al que apunta un token derivado (sobre-secundario, acento-texto) en una paleta y modo. */
-function tokenDerivado(string $nombre, string $clave, string $modo): string
-{
-    $css = str_replace("\r\n", "\n", File::get(resource_path('css/paleta.css')));
-    $excepcion = '/\[data-paleta="'.$clave.'"\]:not\(\.dark\)\s*\{[^}]*--cdi-'.$nombre.':\s*var\(--cdi-([a-z]+)\)/';
-    $porDefecto = '/:root,\s*\[data-paleta\]\s*\{[^}]*--cdi-'.$nombre.':\s*var\(--cdi-([a-z]+)\)/';
-
-    if ($modo === 'claro' && preg_match($excepcion, $css, $coincidencia)) {
-        return $coincidencia[1];
-    }
-
-    preg_match($porDefecto, $css, $coincidencia);
-
-    return $coincidencia[1];
+    return array_map($resolver, $variables);
 }
 
 /** Color de `$color` con opacidad `$alfa` sobre `$base` (como las clases /70 y /10 de Tailwind). */
@@ -149,26 +90,39 @@ function mezclarColores(string $color, string $base, float $alfa): string
     return '#'.implode('', $mezcla);
 }
 
-test('regla 60-30-10: menú, encabezados de tabla, texto atenuado, bordes y cifras cumplen contraste', function (string $clave, string $modo) {
-    $p = paletaCompleta($clave, $modo);
-    $sobreSecundario = $p[tokenDerivado('sobre-secundario', $clave, $modo)];
-    $acentoTexto = $p[tokenDerivado('acento-texto', $clave, $modo)];
+test('el Diseño 6 usa los colores del manual en claro y oscuro', function () {
+    expect(paletaCompleta('claro'))->toMatchArray(['primario' => '#292929', 'secundario' => '#88602f', 'seleccion' => '#3e3c3c', 'boton' => '#c08e59'])
+        ->and(paletaCompleta('oscuro'))->toMatchArray(['primario' => '#ddb078', 'secundario' => '#b5b5b5', 'seleccion' => '#90a796', 'boton' => '#90a796']);
+});
+
+test('cumple contraste AA en los usos de la interfaz', function (string $modo) {
+    $p = paletaCompleta($modo);
 
     $revisiones = [
-        'texto del menú sobre secundario' => [$sobreSecundario, $p['secundario'], 4.5],
-        'elemento activo: primario sobre superficie' => [$p['primario'], $p['superficie'], 4.5],
-        'elemento activo: superficie sobre secundario (3:1)' => [$p['superficie'], $p['secundario'], 3.0],
-        'texto sobre encabezado de tabla (tinte de secundario)' => [$p['texto'], mezclarColores($p['secundario'], $p['superficie'], 0.10), 4.5],
+        'botón principal' => [$p['sobre-boton'], $p['boton'], 4.5],
+        'botón principal al pasar el cursor' => [$p['sobre-boton-hover'], $p['boton-hover'], 4.5],
+        'selección del menú' => [$p['sobre-seleccion'], $p['seleccion'], 4.5],
+        'selección sobre el menú (3:1)' => [$p['seleccion'], $p['superficie'], 3.0],
+        'texto sobre superficie' => [$p['texto'], $p['superficie'], 4.5],
+        'texto sobre fondo' => [$p['texto'], $p['fondo'], 4.5],
+        'enlaces sobre superficie' => [$p['primario'], $p['superficie'], 4.5],
+        'enlaces sobre fondo' => [$p['primario'], $p['fondo'], 4.5],
+        'secundario sobre superficie' => [$p['secundario'], $p['superficie'], 4.5],
+        'texto sobre encabezado de tabla' => [$p['texto'], mezclarColores($p['secundario'], $p['superficie'], 0.10), 4.5],
         'texto atenuado sobre superficie' => [mezclarColores($p['texto'], $p['superficie'], 0.70), $p['superficie'], 4.5],
         'texto atenuado sobre fondo' => [mezclarColores($p['texto'], $p['fondo'], 0.70), $p['fondo'], 4.5],
-        'borde de controles sobre superficie (3:1)' => [mezclarColores($p['texto'], $p['superficie'], 0.60), $p['superficie'], 3.0],
-        'cifras destacadas, texto grande (3:1)' => [$acentoTexto, $p['superficie'], 3.0],
+        'borde de controles (3:1)' => [mezclarColores($p['texto'], $p['superficie'], 0.60), $p['superficie'], 3.0],
+        'cifras destacadas, texto grande (3:1)' => [$p['acento-texto'], $p['superficie'], 3.0],
     ];
 
-    foreach ($revisiones as $nombre => [$a, $b, $minimo]) {
-        expect(relacionDeContraste($a, $b))->toBeGreaterThanOrEqual($minimo, "{$clave} {$modo}: {$nombre}");
+    foreach (['exito', 'advertencia', 'error', 'informacion', 'neutral'] as $funcional) {
+        $revisiones["{$funcional} sobre superficie"] = [$p[$funcional], $p['superficie'], 4.5];
     }
-})->with('paletas');
+
+    foreach ($revisiones as $nombre => [$a, $b, $minimo]) {
+        expect(relacionDeContraste($a, $b))->toBeGreaterThanOrEqual($minimo, "{$modo}: {$nombre}");
+    }
+})->with(['claro', 'oscuro']);
 
 test('las vistas no usan colores funcionales fuera de los estados', function () {
     $permitidos = ['estado.blade.php', 'aviso.blade.php', 'boton.blade.php', 'campo.blade.php', 'estado-ppi.blade.php', 'welcome.blade.php', 'apariencia.blade.php', 'vista-previa.blade.php'];

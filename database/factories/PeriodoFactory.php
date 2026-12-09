@@ -15,7 +15,7 @@ class PeriodoFactory extends Factory
     public function definition(): array
     {
         return [
-            'fecha_inicio' => fake()->unique()->numberBetween(2000, 2900).'-07-01',
+            'fecha_inicio' => fake()->unique()->numberBetween(1900, 2020).'-07-01',
             'fecha_fin' => fn (array $atributos) => Carbon::parse($atributos['fecha_inicio'])->addYear()->subDay()->toDateString(),
         ];
     }

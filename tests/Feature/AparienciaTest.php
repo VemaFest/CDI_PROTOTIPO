@@ -1,11 +1,11 @@
 <?php
 
-test('la pantalla Apariencia lista las 5 paletas, el editor de apariencias propias y se enlaza en el menú', function () {
+test('la pantalla Apariencia lista el Diseño 6, el editor de apariencias propias y se enlaza en el menú', function () {
     $this->get(route('apariencia'))
         ->assertOk()
-        ->assertSee('Volver al Diseño 2')
-        ->assertSee('Diseño 1 · Identidad institucional')
-        ->assertSee('Diseño 5 · Grafito y dorado')
+        ->assertSee('Volver al Diseño 6')
+        ->assertSee('Diseño 6 · Grafito y dorado')
+        ->assertDontSee('Diseño 2 · Dorado elegante')
         ->assertSee('Duplicar para editar')
         ->assertSee('Mis apariencias')
         ->assertSee('Nueva apariencia')

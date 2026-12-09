@@ -1,118 +1,11 @@
 /*
- * Paletas del sistema. Fuente: docs/lineamientos.md, secciones 2.1 a 2.6.
- * Predeterminada: Diseño 2 · Dorado elegante (provisional). Las demás se eligen
- * en la pantalla «Apariencia» con el atributo data-paleta="d1".."d5" en <html>.
+ * Paleta del sistema: Diseño 6 · Grafito y dorado (manual de identidad v0.2, 02.1 y 02.2),
+ * con los usos probados por el equipo en el laboratorio de color. Claro y oscuro.
  *
- * Este es el ÚNICO archivo con códigos de color. Las vistas usan solo los
- * nombres por función. Cada paleta define claro (selector) y oscuro (selector.dark).
+ * Este es el ÚNICO archivo con códigos de color. Las vistas usan solo los nombres por función.
  */
 
-/* Diseño 2 · Dorado elegante (predeterminada, provisional) */
-:root, [data-paleta="d2"] {
-    --cdi-primario: #90632f;
-    --cdi-secundario: #503a2b;
-    --cdi-acento: #bb8953;
-    --cdi-fondo: #faf7f0;
-    --cdi-superficie: #ffffff;
-    --cdi-texto: #30271d;
-    --cdi-borde: #e6dac7;
-}
-
-.dark, [data-paleta="d2"].dark {
-    --cdi-primario: #e2b777;
-    --cdi-secundario: #b79a80;
-    --cdi-acento: #bb8953;
-    --cdi-fondo: #101010;
-    --cdi-superficie: #1e1e1e;
-    --cdi-texto: #f5f5f5;
-    --cdi-borde: #383838;
-}
-
-/* Diseño 1 · Identidad institucional */
-[data-paleta="d1"] {
-    --cdi-primario: #9a603d;
-    --cdi-secundario: #bb8953;
-    --cdi-acento: #9c9c9c;
-    --cdi-fondo: #f7f3ee;
-    --cdi-superficie: #ffffff;
-    --cdi-texto: #29231f;
-    --cdi-borde: #ddd3c8;
-}
-
-[data-paleta="d1"].dark {
-    --cdi-primario: #d49a75;
-    --cdi-secundario: #e1b47e;
-    --cdi-acento: #a8a8a8;
-    --cdi-fondo: #101010;
-    --cdi-superficie: #1e1e1e;
-    --cdi-texto: #f5f5f5;
-    --cdi-borde: #383838;
-}
-
-/* Diseño 3 · Café corporativo */
-[data-paleta="d3"] {
-    --cdi-primario: #65432f;
-    --cdi-secundario: #9a603d;
-    --cdi-acento: #bb8953;
-    --cdi-fondo: #f4f0ec;
-    --cdi-superficie: #ffffff;
-    --cdi-texto: #2c211b;
-    --cdi-borde: #dcd0c5;
-}
-
-[data-paleta="d3"].dark {
-    --cdi-primario: #d4a181;
-    --cdi-secundario: #c68b64;
-    --cdi-acento: #e1b47e;
-    --cdi-fondo: #101010;
-    --cdi-superficie: #1e1e1e;
-    --cdi-texto: #f5f5f5;
-    --cdi-borde: #383838;
-}
-
-/* Diseño 4 · Minimalismo neutro */
-[data-paleta="d4"] {
-    --cdi-primario: #414141;
-    --cdi-secundario: #9a603d;
-    --cdi-acento: #bb8953;
-    --cdi-fondo: #f4f4f4;
-    --cdi-superficie: #ffffff;
-    --cdi-texto: #202020;
-    --cdi-borde: #dddddd;
-}
-
-[data-paleta="d4"].dark {
-    --cdi-primario: #d4d4d4;
-    --cdi-secundario: #d49a75;
-    --cdi-acento: #e0b27c;
-    --cdi-fondo: #101010;
-    --cdi-superficie: #1e1e1e;
-    --cdi-texto: #f5f5f5;
-    --cdi-borde: #383838;
-}
-
-/* Diseño 5 · Grafito y dorado */
-[data-paleta="d5"] {
-    --cdi-primario: #292929;
-    --cdi-secundario: #88602f;
-    --cdi-acento: #bb8953;
-    --cdi-fondo: #efeff0;
-    --cdi-superficie: #ffffff;
-    --cdi-texto: #171717;
-    --cdi-borde: #d6d6d6;
-}
-
-[data-paleta="d5"].dark {
-    --cdi-primario: #ddb078;
-    --cdi-secundario: #b5b5b5;
-    --cdi-acento: #bb8953;
-    --cdi-fondo: #101010;
-    --cdi-superficie: #1e1e1e;
-    --cdi-texto: #f5f5f5;
-    --cdi-borde: #383838;
-}
-
-/* Colores funcionales comunes a las cinco paletas (sección 2.6). */
+/* Colores funcionales y usos por defecto (los que reciben las apariencias propias). */
 :root,
 [data-paleta] {
     --cdi-exito: #15803d;
@@ -120,6 +13,14 @@
     --cdi-error: #b91c1c;
     --cdi-informacion: #1d4ed8;
     --cdi-neutral: #646464;
+
+    --cdi-acento-texto: var(--cdi-acento);
+    --cdi-seleccion: var(--cdi-primario);
+    --cdi-sobre-seleccion: var(--cdi-superficie);
+    --cdi-boton: var(--cdi-primario);
+    --cdi-sobre-boton: var(--cdi-superficie);
+    --cdi-boton-hover: var(--cdi-primario);
+    --cdi-sobre-boton-hover: var(--cdi-superficie);
 
     color-scheme: light;
 }
@@ -135,22 +36,37 @@
     color-scheme: dark;
 }
 
+[data-paleta="d6"] {
+    --cdi-primario: #292929;
+    --cdi-secundario: #88602f;
+    --cdi-acento: #bb8953;
+    --cdi-fondo: #efeff0;
+    --cdi-superficie: #ffffff;
+    --cdi-texto: #171717;
+    --cdi-borde: #d6d6d6;
 
-
-/*
- * Tokens derivados (sin colores nuevos). Cada uno apunta a un token de la paleta:
- * - sobre-secundario: texto e íconos sobre fondos de secundario (menú lateral y barra del celular).
- * - acento-texto: cifras destacadas en texto grande (3:1) sobre superficie.
- * Por defecto usan superficie y acento. Donde esa combinación no llega al contraste AA
- * (Diseño 1 claro: secundario y acento son claros), usan otro token de la misma paleta.
- */
-:root,
-[data-paleta] {
-    --cdi-sobre-secundario: var(--cdi-superficie);
-    --cdi-acento-texto: var(--cdi-acento);
+    /* Laboratorio, claro: selección grafito y botón principal dorado. */
+    --cdi-seleccion: #3e3c3c;
+    --cdi-boton: #c08e59;
+    --cdi-sobre-boton: var(--cdi-texto);
+    --cdi-boton-hover: var(--cdi-secundario);
 }
 
-[data-paleta="d1"]:not(.dark) {
-    --cdi-sobre-secundario: var(--cdi-texto);
-    --cdi-acento-texto: var(--cdi-primario);
+[data-paleta="d6"].dark {
+    --cdi-primario: #ddb078;
+    --cdi-secundario: #b5b5b5;
+    --cdi-acento: #bb8953;
+    --cdi-fondo: #101010;
+    --cdi-superficie: #1e1e1e;
+    --cdi-texto: #f5f5f5;
+    --cdi-borde: #383838;
+
+    /* Laboratorio, oscuro: verde salvia en selección, botón principal y cifras. */
+    --cdi-seleccion: #90a796;
+    --cdi-sobre-seleccion: var(--cdi-fondo);
+    --cdi-boton: var(--cdi-seleccion);
+    --cdi-sobre-boton: var(--cdi-fondo);
+    --cdi-boton-hover: var(--cdi-secundario);
+    --cdi-sobre-boton-hover: var(--cdi-fondo);
+    --cdi-acento-texto: var(--cdi-seleccion);
 }

@@ -1,6 +1,6 @@
 /**
  * Pantalla «Apariencia».
- * - La elección se guarda en localStorage.paleta (d1 a d5, o p-<número> si es propia; vacío = d2).
+ * - La elección se guarda en localStorage.paleta (d6, o p-<número> si es propia; vacío = d6).
  * - Las apariencias propias viven en localStorage.paletasPropias: [{id, nombre, claro, oscuro}],
  *   con los 12 colores por función en cada modo. Los estilos los vuelca window.cdiEstilosPropios (layout).
  * - Los valores de las paletas del manual se leen de paleta.css (variables ya aplicadas), no se repiten aquí.
@@ -25,7 +25,7 @@ const REGLAS = [
     ['texto', 'superficie', 4.5],
     ['secundario', 'superficie', 4.5],
     ['acento', 'superficie', 3],
-    ...FUNCIONALES.flatMap((f) => [[f, 'superficie', 4.5], [f, 'fondo', 4.5]]),
+    ...FUNCIONALES.map((f) => [f, 'superficie', 4.5]),
 ];
 
 /** Mezcla `color` con opacidad `alfa` sobre `base` (lo que hacen las clases /70 y /10 de Tailwind). */
@@ -133,7 +133,7 @@ function dibujarPropias() {
     }));
 
     q('[data-sin-propias]').hidden = lista.length > 0;
-    aplicarPaleta(localStorage.paleta || 'd2');
+    aplicarPaleta(raiz.dataset.paleta);
 }
 
 /* ---------- Editor ---------- */
@@ -253,8 +253,8 @@ document.addEventListener('click', (evento) => {
 
     if (boton.hasAttribute('data-restablecer-paleta')) {
         localStorage.removeItem('paleta');
-        aplicarPaleta('d2');
-        avisar('Se volvió al Diseño 2.');
+        aplicarPaleta('d6');
+        avisar('Se volvió al Diseño 6.');
 
         return;
     }
@@ -271,7 +271,7 @@ document.addEventListener('click', (evento) => {
             abrirEditor(propia.nombre, { claro: propia.claro, oscuro: propia.oscuro }, id);
             break;
         case 'nueva':
-            abrirEditor('', valoresDeTarjeta(q('[data-tarjeta-paleta][data-id="d2"]')));
+            abrirEditor('', valoresDeTarjeta(q('[data-tarjeta-paleta][data-id="d6"]')));
             break;
         case 'cancelar':
             editor.hidden = true;

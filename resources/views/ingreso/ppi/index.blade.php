@@ -1,4 +1,4 @@
-{{-- Proceso 03 · Envío del PPI y respuesta de Compassion. Datos de ejemplo. --}}
+{{-- Proceso 03 · Envío del PPI y respuesta de Compassion. --}}
 <x-layouts.app titulo="Envío del PPI y respuesta de Compassion" grupo="Ingreso" proceso="03">
     <section aria-labelledby="titulo-ppi" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1">
@@ -18,15 +18,15 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @forelse ($expedientes as $expediente)
+                    @forelse ($solicitudes as $solicitud)
                         <tr>
-                            <td data-etiqueta="Candidato" class="font-medium">{{ $expediente['solicitante'] }}</td>
-                            <td data-etiqueta="Entrevista" class="tabular-nums">{{ $expediente['entrevista']['fecha'] }}</td>
-                            <td data-etiqueta="Estado del PPI"><x-estado-ppi :estado="$expediente['ppi']" /></td>
-                            <td data-etiqueta="Último movimiento" class="tabular-nums">{{ last($expediente['historial_ppi'])['fecha'] ?? '—' }}</td>
+                            <td data-etiqueta="Candidato" class="font-medium">{{ $solicitud->candidato->nombre_completo }}</td>
+                            <td data-etiqueta="Entrevista" class="tabular-nums">{{ $solicitud->entrevista->fecha_entrevista->format('d/m/Y') }}</td>
+                            <td data-etiqueta="Estado del PPI"><x-estado-ppi :estado="$solicitud->estadoPpi()" /></td>
+                            <td data-etiqueta="Último movimiento" class="tabular-nums">{{ ($solicitud->ultimoEnvio()?->respuestaCompassion?->fecha_respuesta ?? $solicitud->ultimoEnvio()?->fecha_envio)?->format('d/m/Y') ?? '—' }}</td>
                             <td class="text-right">
-                                <a href="{{ route('ppi.show', $expediente['id']) }}" class="accion">
-                                    {{ match ($expediente['ppi']) { 'sin_enviar' => 'Registrar envío', 'enviado' => 'Registrar respuesta', default => 'Ver historial' } }}<span class="sr-only"> de {{ $expediente['solicitante'] }}</span>
+                                <a href="{{ route('ppi.show', $solicitud) }}" class="accion">
+                                    {{ match ($solicitud->estadoPpi()) { 'sin_enviar' => 'Registrar envío', 'enviado' => 'Registrar respuesta', default => 'Ver historial' } }}<span class="sr-only"> de {{ $solicitud->candidato->nombre_completo }}</span>
                                 </a>
                             </td>
                         </tr>

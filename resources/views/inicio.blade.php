@@ -1,4 +1,4 @@
-{{-- Dashboard de inicio. Cifras calculadas de los datos de ejemplo de Ingreso (procesos 01 a 04). --}}
+{{-- Dashboard de inicio. Cifras de la convocatoria actual (procesos 01 a 04). --}}
 @php
     $r = $resumen;
     // Singular o plural según la cifra.
@@ -42,7 +42,7 @@
         <ul class="flex flex-col overflow-hidden rounded-lg border border-borde bg-superficie">
             @foreach ($pendientes as [$cantidad, $texto, $ruta])
                 <li class="border-t border-borde first:border-t-0">
-                    <a href="{{ route($ruta) }}" class="flex min-h-14 items-center gap-4 px-4 py-2 hover:bg-fondo focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primario">
+                    <a href="{{ route($ruta) }}" class="flex min-h-14 items-center gap-4 px-4 py-2 hover:bg-secundario/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primario">
                         <span class="w-8 shrink-0 text-right font-titulos text-2xl/8 font-bold text-acento-texto tabular-nums">{{ $cantidad }}</span>
                         <span class="min-w-0 flex-1 text-base/6 font-medium">{{ $texto }}</span>
                         @if ($cantidad > 0)
@@ -59,7 +59,7 @@
     <section aria-labelledby="titulo-indicadores" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1">
             <h2 id="titulo-indicadores" class="text-xl/7">Ingreso del período</h2>
-            <p class="text-sm/5 text-texto/70">Cifras calculadas de los datos de ejemplo de los procesos 01 a 04. Cupo del período: {{ $cupo }} participantes.</p>
+            <p class="text-sm/5 text-texto/70">Cifras de la convocatoria actual (procesos 01 a 04). Cupo del período: {{ $cupo }} participantes.</p>
         </div>
 
         <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">

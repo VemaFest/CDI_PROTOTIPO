@@ -29,8 +29,13 @@
     --color-error: var(--cdi-error);
     --color-informacion: var(--cdi-informacion);
     --color-neutral: var(--cdi-neutral);
-    --color-sobre-secundario: var(--cdi-sobre-secundario);
     --color-acento-texto: var(--cdi-acento-texto);
+    --color-seleccion: var(--cdi-seleccion);
+    --color-sobre-seleccion: var(--cdi-sobre-seleccion);
+    --color-boton: var(--cdi-boton);
+    --color-sobre-boton: var(--cdi-sobre-boton);
+    --color-boton-hover: var(--cdi-boton-hover);
+    --color-sobre-boton-hover: var(--cdi-sobre-boton-hover);
 }
 
 /* Jerarquía de títulos según docs/lineamientos.md §3. */
@@ -85,7 +90,7 @@
 /* Acción secundaria con aspecto de enlace (<a> o <button>), con área táctil de 44 px en celular. */
 @layer components {
     .accion {
-        @apply inline-flex min-h-11 items-center font-medium text-primario underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primario lg:min-h-0;
+        @apply inline-flex min-h-11 items-center font-medium text-primario underline decoration-acento underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-primario lg:min-h-0;
     }
 
     /* Datos de solo lectura en pares etiqueta / valor: <dl class="datos"><div><dt/><dd/></div></dl>. */
@@ -119,7 +124,7 @@
         }
 
         & tbody tr:hover {
-            @apply bg-fondo;
+            @apply bg-secundario/5;
         }
 
         @variant max-sm {

@@ -95,4 +95,75 @@ class Solicitud extends ModelBase
     {
         return $this->hasMany(BitacoraSolicitud::class, 'id_solicitud', 'id_solicitud');
     }
+
+    /** Vínculo familiar vigente al recibir la solicitud (FK compuesta id_candidato + vinculo_desde). */
+    public function vinculo(): ?VinculoFamiliar
+    {
+        return once(fn () => VinculoFamiliar::with('cuidador', 'parentesco', 'hogar.comunidad')
+            ->where('id_candidato', $this->id_candidato)
+            ->where('vigente_desde', $this->vinculo_desde)
+            ->first());
+    }
+
+    public function estaSeleccionada(): bool
+    {
+        return $this->estadoCupoSolicitud->codigo === 'SELECCIONADA';
+    }
+
+    /**
+     * Datos que faltan para considerar completo el expediente. Criterio propuesto:
+     * los criterios exactos son una cuestión pendiente de CU-04.1.
+     *
+     * @return list<string>
+     */
+    public function datosPendientes(): array
+    {
+        return array_keys(array_filter([
+            'fecha de nacimiento' => $this->candidato->fecha_nacimiento === null,
+            'sexo' => $this->candidato->id_sexo === null,
+            'tiempo de traslado' => $this->minutos_traslado === null,
+            'valoración espiritual' => $this->valoracion_espiritual === null,
+        ]));
+    }
+
+    public function expedienteCompleto(): bool
+    {
+        return $this->datosPendientes() === [];
+    }
+
+    public function ultimoEnvio(): ?EnvioPpi
+    {
+        return $this->enviosPpi->sortByDesc('id_envio')->first();
+    }
+
+    /** @return 'sin_enviar'|'enviado'|'aprobado'|'rechazado' */
+    public function estadoPpi(): string
+    {
+        $envio = $this->ultimoEnvio();
+
+        if ($envio === null) {
+            return 'sin_enviar';
+        }
+
+        return match ($envio->respuestaCompassion?->estadoRespuestaCompassion->codigo) {
+            'APROBADO' => 'aprobado',
+            'RECHAZADO' => 'rechazado',
+            default => 'enviado',
+        };
+    }
+
+    /** Motivo por el que no procede la matrícula (RN-01, RN-02, A1, A2), o null si procede. */
+    public function impedimentoDeMatricula(): ?string
+    {
+        $participante = Participante::withTrashed()->find($this->id_candidato);
+
+        return match (true) {
+            $participante !== null => "Ya tiene matrícula activa ({$participante->codigo_participante}).",
+            ! $this->estaSeleccionada() => 'El candidato no fue seleccionado.',
+            $this->estadoPpi() === 'rechazado' => 'Resolución no habilitante: Compassion rechazó el PPI.',
+            $this->estadoPpi() !== 'aprobado' => 'Sin resolución: el PPI no tiene respuesta aprobada de Compassion.',
+            ! $this->expedienteCompleto() || $this->entrevista === null => 'El expediente está incompleto.',
+            default => null,
+        };
+    }
 }

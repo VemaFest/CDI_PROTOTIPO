@@ -1,12 +1,6 @@
 {{-- Elección y creación de apariencias. Las del manual salen de paleta.css (solo lectura); las propias se guardan en el navegador. --}}
 @php
-    $paletas = [
-        'd2' => 'Diseño 2 · Dorado elegante',
-        'd1' => 'Diseño 1 · Identidad institucional',
-        'd3' => 'Diseño 3 · Café corporativo',
-        'd4' => 'Diseño 4 · Minimalismo neutro',
-        'd5' => 'Diseño 5 · Grafito y dorado',
-    ];
+    $paletas = ['d6' => 'Diseño 6 · Grafito y dorado'];
     // Clases literales: Tailwind no detecta nombres armados con variables.
     $tokens = [
         'primario' => ['Primario', 'bg-primario'], 'secundario' => ['Secundario', 'bg-secundario'], 'acento' => ['Acento', 'bg-acento'],
@@ -30,16 +24,16 @@
 
     <section data-apariencia aria-labelledby="titulo-paletas" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1">
-            <h2 id="titulo-paletas">Paletas del manual</h2>
+            <h2 id="titulo-paletas">Paleta del manual</h2>
             <p class="text-sm/5 text-texto/70">
-                La elección se guarda solo en este navegador. El Diseño 2 es la paleta principal y es provisional.
-                Las paletas del manual no se editan ni se eliminan; se pueden duplicar para crear una apariencia propia.
+                La elección se guarda solo en este navegador. El Diseño 6 es la paleta seleccionada por el equipo.
+                La paleta del manual no se edita ni se elimina; se puede duplicar para crear una apariencia propia.
                 El modo claro u oscuro se cambia con el botón de tema.
             </p>
         </div>
 
         <div>
-            <x-boton variante="secundario" data-restablecer-paleta>Volver al Diseño 2</x-boton>
+            <x-boton variante="secundario" data-restablecer-paleta>Volver al Diseño 6</x-boton>
         </div>
 
         <p data-mensaje role="status" class="text-sm/5 font-medium text-exito empty:hidden"></p>
@@ -90,8 +84,8 @@
             <div data-incumplimientos aria-live="polite"></div>
 
             <div class="grid gap-4 sm:grid-cols-2">
-                <x-vista-previa data-vista="claro" />
-                <x-vista-previa data-vista="oscuro" :oscuro="true" />
+                <x-vista-previa data-paleta="p-vista" data-vista="claro" />
+                <x-vista-previa data-paleta="p-vista" data-vista="oscuro" :oscuro="true" />
             </div>
 
             <div class="flex flex-wrap gap-3">
