@@ -30,6 +30,8 @@
     --color-informacion: var(--cdi-informacion);
     --color-neutral: var(--cdi-neutral);
     --color-acento-texto: var(--cdi-acento-texto);
+    --color-detalle: var(--cdi-detalle);
+    --color-numero-activo: var(--cdi-numero-activo);
     --color-seleccion: var(--cdi-seleccion);
     --color-sobre-seleccion: var(--cdi-sobre-seleccion);
     --color-boton: var(--cdi-boton);
@@ -93,6 +95,11 @@
         @apply inline-flex min-h-11 items-center font-medium text-primario underline decoration-acento underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-primario lg:min-h-0;
     }
 
+    /* Subrayado dorado de los títulos de sección (modo claro). */
+    main :is(h2, legend) {
+        @apply not-dark:after:mt-1 not-dark:after:block not-dark:after:h-1 not-dark:after:w-12 not-dark:after:rounded-full not-dark:after:bg-detalle;
+    }
+
     /* Datos de solo lectura en pares etiqueta / valor: <dl class="datos"><div><dt/><dd/></div></dl>. */
     .datos {
         @apply grid gap-4 sm:grid-cols-2;
@@ -116,7 +123,7 @@
         @apply w-full border-collapse text-sm/5;
 
         & th {
-            @apply bg-secundario/10 px-4 py-3 text-left font-semibold text-texto;
+            @apply bg-secundario/10 not-dark:bg-detalle/45 px-4 py-3 text-left font-semibold text-texto;
         }
 
         & td {
@@ -124,7 +131,7 @@
         }
 
         & tbody tr:hover {
-            @apply bg-secundario/5;
+            @apply bg-secundario/5 not-dark:bg-detalle/15;
         }
 
         @variant max-sm {

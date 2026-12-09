@@ -39,7 +39,7 @@
     </head>
     <body class="min-h-screen bg-fondo font-sans text-texto antialiased">
         {{-- Barra superior en celular. --}}
-        <header class="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-borde bg-superficie px-2 lg:hidden">
+        <header class="sticky top-0 z-20 flex h-14 items-center gap-2 border-b border-borde bg-superficie px-2 not-dark:border-b-4 not-dark:border-detalle lg:hidden">
             <button
                 type="button"
                 data-abrir-menu
@@ -67,7 +67,7 @@
             aria-label="Menú principal"
             class="fixed inset-y-0 left-0 z-40 flex w-72 flex-col overflow-y-auto border-r border-borde bg-superficie transition-[translate] duration-200 max-lg:invisible max-lg:-translate-x-full max-lg:data-abierto:visible max-lg:data-abierto:translate-x-0 motion-reduce:transition-none lg:w-64"
         >
-            <div class="flex items-start justify-between gap-2 border-b border-borde p-4">
+            <div class="flex items-start justify-between gap-2 border-b border-borde p-4 not-dark:border-b-4 not-dark:border-detalle not-dark:bg-detalle/20">
                 <a href="{{ url('/') }}" class="flex items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-primario">
                     {{-- El logotipo conserva su fondo blanco también en modo oscuro (manual de identidad). --}}
                     <img src="{{ asset('img/logo-cdi.png') }}" alt="" class="size-12 rounded-md border border-borde bg-white p-0.5">
@@ -94,7 +94,7 @@
 
         <div class="lg:pl-64">
             <main class="mx-auto flex max-w-[1100px] flex-col gap-8 px-4 py-6 sm:px-6 lg:py-8">
-                <header class="flex items-end justify-between gap-4">
+                <header class="flex items-end justify-between gap-4 not-dark:border-b-2 not-dark:border-detalle not-dark:pb-4">
                     <div class="flex flex-col gap-1">
                         @if ($grupo && $proceso)
                             <p class="text-sm/5 text-texto/70">{{ $grupo }} › {{ $proceso }}</p>
@@ -120,7 +120,7 @@
                 {{ $slot }}
             </main>
 
-            <footer class="flex flex-col items-center gap-4 border-t border-borde px-4 py-6 text-center text-sm/5 text-texto/70">
+            <footer class="flex flex-col items-center gap-4 border-t border-borde px-4 py-6 not-dark:border-t-4 not-dark:border-detalle text-center text-sm/5 text-texto/70">
                 <p class="italic">«Yo soy el pan de vida» · Juan 6:35</p>
             </footer>
         </div>

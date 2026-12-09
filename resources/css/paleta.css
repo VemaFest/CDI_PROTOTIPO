@@ -15,6 +15,8 @@
     --cdi-neutral: #646464;
 
     --cdi-acento-texto: var(--cdi-acento);
+    --cdi-detalle: var(--cdi-acento);
+    --cdi-numero-activo: var(--cdi-sobre-seleccion);
     --cdi-seleccion: var(--cdi-primario);
     --cdi-sobre-seleccion: var(--cdi-superficie);
     --cdi-boton: var(--cdi-primario);
@@ -45,6 +47,10 @@
     --cdi-texto: #171717;
     --cdi-borde: #d6d6d6;
 
+    /* Detalles dorados del modo claro (líneas, tintes y rellenos; nunca como texto sobre claro). */
+    --cdi-detalle: #ddb078;
+    --cdi-numero-activo: var(--cdi-detalle);
+
     /* Laboratorio, claro: selección grafito y botón principal dorado. */
     --cdi-seleccion: #3e3c3c;
     --cdi-boton: #c08e59;
@@ -63,6 +69,7 @@
 
     /* Laboratorio, oscuro: verde salvia en selección, botón principal y cifras. */
     --cdi-seleccion: #90a796;
+    --cdi-numero-activo: var(--cdi-sobre-seleccion);
     --cdi-sobre-seleccion: var(--cdi-fondo);
     --cdi-boton: var(--cdi-seleccion);
     --cdi-sobre-boton: var(--cdi-fondo);

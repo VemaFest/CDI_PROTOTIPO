@@ -95,6 +95,15 @@ test('el Diseño 6 usa los colores del manual en claro y oscuro', function () {
         ->and(paletaCompleta('oscuro'))->toMatchArray(['primario' => '#ddb078', 'secundario' => '#b5b5b5', 'seleccion' => '#90a796', 'boton' => '#90a796']);
 });
 
+test('el dorado de detalle del modo claro no resta lectura', function () {
+    $p = paletaCompleta('claro');
+
+    expect($p['detalle'])->toBe('#ddb078')
+        ->and(relacionDeContraste($p['texto'], $p['detalle']))->toBeGreaterThanOrEqual(4.5)
+        ->and(relacionDeContraste($p['texto'], mezclarColores($p['detalle'], $p['superficie'], 0.45)))->toBeGreaterThanOrEqual(4.5)
+        ->and(relacionDeContraste($p['numero-activo'], $p['seleccion']))->toBeGreaterThanOrEqual(4.5);
+});
+
 test('cumple contraste AA en los usos de la interfaz', function (string $modo) {
     $p = paletaCompleta($modo);
 

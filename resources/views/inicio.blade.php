@@ -43,7 +43,7 @@
             @foreach ($pendientes as [$cantidad, $texto, $ruta])
                 <li class="border-t border-borde first:border-t-0">
                     <a href="{{ route($ruta) }}" class="flex min-h-14 items-center gap-4 px-4 py-2 hover:bg-secundario/5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primario">
-                        <span class="w-8 shrink-0 text-right font-titulos text-2xl/8 font-bold text-acento-texto tabular-nums">{{ $cantidad }}</span>
+                        <span class="flex size-10 shrink-0 items-center justify-center rounded-full font-titulos text-2xl/8 font-bold text-acento-texto tabular-nums not-dark:bg-detalle not-dark:text-texto">{{ $cantidad }}</span>
                         <span class="min-w-0 flex-1 text-base/6 font-medium">{{ $texto }}</span>
                         @if ($cantidad > 0)
                             <span class="shrink-0 text-sm/5 font-medium text-primario">Ver <span aria-hidden="true">→</span></span>
@@ -64,7 +64,7 @@
 
         <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
             @foreach ($indicadores as [$etiqueta, $valor, $nota, $ruta])
-                <a href="{{ route($ruta) }}" class="flex flex-col gap-1 rounded-lg border border-borde bg-superficie p-4 hover:border-acento focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primario">
+                <a href="{{ route($ruta) }}" class="flex flex-col gap-1 rounded-lg border border-borde bg-superficie p-4 not-dark:border-2 not-dark:border-detalle hover:border-acento focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primario">
                     <dt class="text-sm/5 text-texto/70">{{ $etiqueta }}</dt>
                     <dd class="font-titulos text-4xl/[44px] font-bold text-acento-texto tabular-nums">
                         {{ $valor }}@if ($nota)<span class="block text-sm/5 font-normal text-texto/70">{{ $nota }}</span>@endif
