@@ -11,14 +11,24 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Esquema de origen: seguridad. La FK a colaborador se agrega en la migración de colaborador.
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
+            $table->id('id_users');
+            $table->unsignedBigInteger('id_colaborador')->nullable()->unique();
             $table->string('name');
+            $table->string('username', 100)->unique();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
+            $table->boolean('activo')->default(true);
+            $table->text('ruta_firma')->nullable();
+            $table->dateTime('firma_cargada_en')->nullable();
+            $table->unsignedBigInteger('created_by');
+            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->unsignedBigInteger('deleted_by')->nullable();
             $table->timestamps();
+            $table->softDeletes();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

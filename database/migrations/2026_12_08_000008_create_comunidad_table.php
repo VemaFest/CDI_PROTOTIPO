@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /** Esquema de origen: admisiones. */
+    public function up(): void
+    {
+        Schema::create('comunidad', function (Blueprint $table) {
+            $table->id('id_comunidad');
+            $table->string('nombre_comunidad', 120);
+            $table->unsignedBigInteger('created_by');
+            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->unsignedBigInteger('deleted_by')->nullable();
+            $table->timestamps();
+            $table->softDeletes();
+
+            $table->unique(['nombre_comunidad'], 'comunidad_nombre_comunidad_unique');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('comunidad');
+    }
+};
